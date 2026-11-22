@@ -494,7 +494,7 @@ export const experience = [
     dates: "Sep 2025 - Jun 2026",
     title: "ADNET Systems",
     detail: "Python Software Developer",
-    bullets: ["Contributed to software development, testing, and observability for scientific data applications."],
+    bullets: ["Built and tested Python backend services and APIs while supporting NASA Goddard Space Flight Center as an ADNET contractor."],
   },
   {
     dates: "Nov 2023 - Nov 2024",

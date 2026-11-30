@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import ArticleChrome, { ArticleSection } from './ArticleChrome';
+import CaseStudySummary from './CaseStudySummary';
 import Footer from './Footer';
 import Navigation from './Navigation';
 import SiteLink from './SiteLink';
@@ -16,6 +17,11 @@ export default function ToolCallingResearch() {
       details={[{label:'Author',value:'Luke Payne'},{label:'Stack',value:'Python · Streamlit · Ollama · scikit-learn'},{label:'Evidence',value:'Frozen experimental release v0.1.0',accent:true}]}
       contents={[{href:'#problem',label:'The question'},{href:'#workflow',label:'How the app works'},{href:'#demo',label:'A recorded run'},{href:'#benchmark',label:'What the comparison found'},{href:'#next',label:'Next experiment'},{href:'#sources',label:'Code and evidence'}]}>
       <div className="bic-research">
+        <CaseStudySummary
+          built="A local chatbot that runs bounded scikit-learn tools and saves the results beside its answers."
+          verified="Extra planning instructions did not improve pass rates in the held-out synthetic benchmark: 31 of 48 runs passed, versus 33 of 48 with generic instructions."
+          inspect={<>See the <SiteLink className="accent-link" href="#demo">recorded comparison</SiteLink> or open the <SiteLink className="accent-link" href={repo}>source and setup</SiteLink>.</>}
+        />
         <ArticleSection id="problem" label="01 / Question" title="Give the model a way to show its work">
           <p>Suppose you have a spreadsheet and want to know whether its columns predict an outcome. A chatbot can name a plausible method without ever fitting it. Even if it fits one, it might mix up what was measured on the next turn. I wanted to make those two failures distinguishable.</p>
           <p>The app uses a local Qwen3 model to choose from eight scikit-learn methods across prediction, binary classification, anomaly ranking, and exploratory grouping. The software that runs the methods controls data splitting, fitting, timeouts, and saved outputs. The model describes the analysis; it doesn’t write and execute arbitrary analysis code.</p>

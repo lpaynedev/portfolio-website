@@ -28,6 +28,7 @@ export function generateMetadata({ params }: ProjectCaseStudyPageProps): Metadat
   return {
     title: project ? `${project.title} Case Study | Luke Payne` : "Project Case Study | Luke Payne",
     description: project?.description,
+    alternates: project ? { canonical: `/projects/${project.id}/` } : undefined,
   };
 }
 

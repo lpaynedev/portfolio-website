@@ -16,6 +16,7 @@ type Study = {
   evidence: ReactNode;
   next: ReactNode;
   sources?: Source[];
+  sourcesTitle?: string;
   privateSourceNote?: string;
 };
 
@@ -82,11 +83,8 @@ const documentSearch: Study = {
     <p>For a first useful release, I would separate extraction errors from indexable text, preserve page numbers, and test file-size and timeout behavior with real fixtures. Then I would grade retrieval on a small set of exact-term, paraphrase, and deliberately unanswered questions using known source pages. Keep this keyword search as a baseline when evaluating whether semantic retrieval is worth adding.</p>
     <p>The narrow use case is finding a checkable passage in a small set of text PDFs. I would not use this prototype for sensitive uploads or consequential policy interpretation without better access controls and verification.</p>
   </>,
-  sources: [
-    { label: 'Project README and current scope', href: 'https://github.com/lpaynedev/document_qa_sample/blob/main/README.md' },
-    { label: 'Active keyword and snippet route', href: 'https://github.com/lpaynedev/document_qa_sample/blob/main/app/api/chat/route.ts' },
-    { label: 'Browser PDF.js extraction and page cap', href: 'https://github.com/lpaynedev/document_qa_sample/blob/main/lib/pdfUtils.ts' },
-  ],
+  sourcesTitle: 'Public technical walkthrough',
+  privateSourceNote: 'Take a text PDF with a travel policy and ask “Where does it explain expense reimbursement?” The browser extracts text from up to the first 50 pages, and the backend searches the text for words from that question. It returns matching excerpts and the filename; it does not generate an answer or provide a page number. If the policy phrases it differently, inspect the PDF directly. The source repository is private.',
 };
 
 const smartImage: Study = {
@@ -188,7 +186,7 @@ export default function ArchivedProjectResearch({ project }: { project: Portfoli
         { href: '#example', label: 'A concrete example' },
         { href: '#evidence', label: 'Evidence and limitations' },
         { href: '#next', label: 'What I would test next' },
-        { href: '#sources', label: 'Project sources' },
+        { href: '#sources', label: study.sourcesTitle ?? 'Project sources' },
       ]}
     >
       <div className="bic-research">
@@ -204,7 +202,7 @@ export default function ArchivedProjectResearch({ project }: { project: Portfoli
         <ArticleSection id="example" label="03 / Walkthrough" title="A concrete example">{study.example}</ArticleSection>
         <ArticleSection id="evidence" label="04 / Verification" title="What the evidence supports">{study.evidence}</ArticleSection>
         <ArticleSection id="next" label="05 / Follow-up" title="What I would test next">{study.next}</ArticleSection>
-        <ArticleSection id="sources" label="06 / Sources" title="Project sources">
+        <ArticleSection id="sources" label="06 / Sources" title={study.sourcesTitle ?? 'Project sources'}>
           {study.sources && <ul>{study.sources.map(source => <li key={source.href}><SiteLink href={source.href}>{source.label}</SiteLink></li>)}</ul>}
           {study.privateSourceNote && <p>{study.privateSourceNote}</p>}
         </ArticleSection>

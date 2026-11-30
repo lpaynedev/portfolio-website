@@ -1,4 +1,5 @@
 import ArticleChrome, { ArticleSection } from './ArticleChrome';
+import CaseStudySummary from './CaseStudySummary';
 import Footer from './Footer';
 import Navigation from './Navigation';
 import SiteLink from './SiteLink';
@@ -40,9 +41,11 @@ export default function BiCResearch() {
         {href:'#results',label:'Results and limits'}, {href:'#next',label:'What to expect next'}, {href:'#gpu-demo',label:'Proposed home GPU demo'}, {href:'#vision',label:'The most valuable application'}
       ]}>
       <div className="bic-research">
-      <ArticleSection id="abstract" label="01 / Abstract" title="The experiment in brief">
-        <p>I built BiC to test whether a small model can learn instructions from examples and apply them in new combinations without a larger model answering for it. In a matched study, lowering the learning rate improved the average acquisition score by <strong>24.375 percentage points</strong>. It did not produce reliable reuse on unfamiliar procedures. That gap is the result: improvement on the lessons we can teach does not establish the ability we ultimately want.</p>
-      </ArticleSection>
+      <CaseStudySummary id="abstract" title="The experiment in brief"
+        built="A small neural learner and controlled lessons for testing acquisition, retention, and reuse without a larger model answering for it."
+        verified="A lower learning rate improved the average acquisition score by 24.375 percentage points. The retention gate still failed, and unfamiliar procedures did not transfer reliably."
+        inspect={<>Read the <SiteLink className="accent-link" href={report}>matched study</SiteLink> or try the <SiteLink className="accent-link" href={demo}>fixed-weight CPU demo</SiteLink>.</>}
+      />
 
       <ArticleSection id="learning-loop" label="02 / Design" title="Why a basic learner is relatively easy to write">
         <p>In a small world with explicit rules, I can generate a lesson and know its correct outcome. “Set dax to red, then copy its color to wug” is straightforward for an interpreter to score. Once I have targets, the mechanics are ordinary supervised learning: predict a response, measure the error, update the weights, and repeat. I can test the whole loop without collecting a large corpus or paying a person to judge every answer.</p>

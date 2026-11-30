@@ -10,6 +10,7 @@ export function StudioIntro() {
           <div className="eyebrow">Software Engineer | Local AI Systems</div>
           <h1 id="hero-title">Local AI-first development</h1>
           <p className="intro"><strong>I&apos;m Luke.</strong> I build AI software designed to run on your own hardware. I connect models to the tools and data you already use, automate repetitive work, and test where the system is reliable before putting it to work.</p>
+          <p className="intro mt-4">At ADNET, I built and tested Python backend services and APIs supporting NASA Goddard Space Flight Center. <SiteLink href="/resume/" className="accent-link">See my résumé</SiteLink></p>
           <div className="actions"><SiteLink className="button" href="#work">See what I’ve built</SiteLink><SiteLink className="text-link" href="/contact/">Get in touch</SiteLink></div>
           <div className="portrait-row"><Image src="/images/headshot2026.webp" alt="Luke Payne" width={43} height={43}/><div><span>Python · TypeScript · Local model evaluation</span><span>Remote, Virginia</span></div></div>
         </div>
@@ -20,7 +21,7 @@ export function StudioIntro() {
               <span className="hero-proof-label">Local run · Synthetic data</span>
             </div>
             <h2>LLM Tool Calling Lab</h2>
-            <SiteLink className="hero-proof-image" href="/lab/llm-tool-calling-lab-first-release/" aria-label="See the original Tool Calling Lab screenshot and results">
+            <div className="hero-proof-image">
               <Image
                 src="/images/lab/llm-tool-calling-lab/01-question-and-evidence.png"
                 alt="Actual Tool Calling Lab screenshot: a question about a dataset, the model’s answer and an evidence table with validation error."
@@ -29,7 +30,7 @@ export function StudioIntro() {
                 priority
                 sizes="(max-width: 700px) 90vw, 480px"
               />
-            </SiteLink>
+            </div>
           </div>
           <figcaption>
             <p>Ask a question about a spreadsheet and see the numbers behind the answer. This is a screenshot of my local app using its included demo data.</p>
@@ -40,6 +41,47 @@ export function StudioIntro() {
 
       </>;
 }
+const homeProof = [
+  {
+    label: "Tool use and evaluation",
+    title: "LLM Tool Calling Lab",
+    description: "A local assistant that runs specialized ML tools and shows the results. I tested tool execution and answer accuracy separately, so a successful run could not hide a wrong answer.",
+    href: "/projects/llm-tool-calling-lab/",
+  },
+  {
+    label: "APIs and data integration",
+    title: "Earth Science Metadata Agent",
+    description: "A plain-language interface to NASA’s public metadata API. It shows which search ran and separates collection matches from individual data records the catalog returned.",
+    href: "/projects/nasa-cmr-agent/",
+  },
+  {
+    label: "Local developer tools",
+    title: "AutoAgent",
+    description: "A local code-review prototype that turns model output into structured findings, stores feedback, and shows when the model or retrieval service fails.",
+    href: "/projects/autoagent/",
+  },
+];
+
+export function HomeSelectedWork() {
+  return (
+    <section className="work selected-work" id="work" aria-labelledby="work-title">
+      <div className="section-top"><h2 id="work-title">Selected work</h2></div>
+      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {homeProof.map(({ label, title, description, href }) => (
+          <article className="selected-card flex flex-col" key={href}>
+            <p className="eyebrow text-[var(--blue)]">{label}</p>
+            <h3>{title}</h3>
+            <p>{description}</p>
+            <div className="project-actions mt-auto pt-4">
+              <SiteLink className="text-link" href={href} aria-label={`Read the ${title} case study`}>Read the case study ↗</SiteLink>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function FlagshipWork() {
   const lab = projects.find(project => project.id === "llm-tool-calling-lab")!;
   return <section className="work selected-work" id="work" aria-labelledby="work-title">
@@ -91,7 +133,7 @@ export function ExperimentalWork() {
 
       </>;
 }
-export function SupportingWork() {
+export function SupportingWork({ exclude = [] }: { exclude?: string[] } = {}) {
   return <section className="supporting" aria-labelledby="supporting-title">
     <div className="eyebrow">More software and experiments</div><h2 id="supporting-title">Other work to explore.</h2>
     <p className="supporting-intro">Additional product prototypes and research experiments, with their current limits documented.</p>
@@ -100,7 +142,7 @@ export function SupportingWork() {
       { title: "AutoAgent", status: "Experimental local application", description: "Local code critiques, structured findings, SQLite feedback and retrieval of earlier examples. Model and retrieval errors remain visible.", href: "/projects/autoagent/" },
       { title: "Brain in Computer (BiC)", status: "Research prototype", description: "Controlled experiments with a small neural learner, verified curricula and explicit learning and retention limits.", href: "/projects/bic/" },
       { title: "OpenClaw Evolutionary Coding Lab", status: "Active engineering / incomplete integration", description: "Bounded coding work, interruption recovery and inspectable outcomes. A complete integrated coding workflow remains unfinished.", href: "/projects/openclaw-evolutionary-lab/" },
-    ].map(project => <article className="support-row" key={project.title}><div><h3>{project.title}</h3><span className="small-status">{project.status}</span></div><p>{project.description}</p><SiteLink href={project.href} aria-label={'Read case study: ' + project.title}>Read case study ↗</SiteLink></article>)}
+    ].filter(project => !exclude.includes(project.href)).map(project => <article className="support-row" key={project.title}><div><h3>{project.title}</h3><span className="small-status">{project.status}</span></div><p>{project.description}</p><SiteLink href={project.href} aria-label={'Read case study: ' + project.title}>Read case study ↗</SiteLink></article>)}
   </section>;
 }
 export function WorkingNotes() {

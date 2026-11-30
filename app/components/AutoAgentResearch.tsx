@@ -1,4 +1,5 @@
 import ArticleChrome, { ArticleSection } from './ArticleChrome';
+import CaseStudySummary from './CaseStudySummary';
 import Footer from './Footer';
 import Navigation from './Navigation';
 import SiteLink from './SiteLink';
@@ -34,6 +35,11 @@ export default function AutoAgentResearch() {
         contents={sections}
       >
         <div className="bic-research">
+          <CaseStudySummary
+            built="A local Ollama code reviewer that presents structured findings and retrieves examples from earlier reviews."
+            verified="Deterministic retrieval tests cover ranking, invalid input, and provider failure. They do not measure whether the model finds real bugs."
+            inspect={<>Browse the <SiteLink className="accent-link" href={source}>source and setup notes</SiteLink> or read the <SiteLink className="accent-link" href="#evidence">retrieval test scope</SiteLink>.</>}
+          />
           <ArticleSection id="question" label="01 / Question" title="A convincing review is easy to generate. A useful one is harder.">
             <p>When a model says it found a bug, I want to know which behavior it thinks is wrong and what I could check to prove it. I also want to know when the reviewer couldn’t run at all. Those are different problems from writing a fluent explanation. AutoAgent explores what the software around a local model can do to make a review easier to judge.</p>
             <p>The project follows <SiteLink href="/lab/autocritic/">AutoCritic</SiteLink>, my earlier local review prototype. AutoAgent is the separate Next.js application described here. Its main critique flow connects to a local model and stores review history; the ticket, patch, and orchestration features remain experimental. I evaluate those claims separately from anything shown by the earlier project.</p>

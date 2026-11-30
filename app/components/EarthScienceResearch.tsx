@@ -1,4 +1,5 @@
 import ArticleChrome, { ArticleSection } from './ArticleChrome';
+import CaseStudySummary from './CaseStudySummary';
 import Footer from './Footer';
 import Navigation from './Navigation';
 import SiteLink from './SiteLink';
@@ -32,6 +33,11 @@ export default function EarthScienceResearch() {
       contents={sections}
     >
       <div className="bic-research">
+        <CaseStudySummary
+          built="A FastAPI and LangGraph prototype that translates research questions into searches of NASA’s public metadata."
+          verified="The implementation distinguishes returned catalog records from suggested leads and exposes what it searched. The regression tests use mostly controlled responses, not a live relevance benchmark."
+          inspect={<>Trace a <SiteLink className="accent-link" href="#example">precipitation search walkthrough</SiteLink> or browse the <SiteLink className="accent-link" href={repo}>Python source and setup</SiteLink>.</>}
+        />
         <ArticleSection id="brief" label="01 / Problem" title="A research question is not a catalog query">
           <p>I built this prototype to explore the work between asking a question and finding data worth checking. Someone investigating regional rainfall might know the phenomenon, place, and period, but not a NASA product name. A language model can suggest one immediately. That does not tell the researcher whether its metadata covers the requested period, or whether individual records cover the area they care about.</p>
           <p>I used NASA’s public Common Metadata Repository (CMR) as the source for catalog records and gave the model a bounded role: help turn the request into a search and explain what came back. The point was to give someone a useful starting list they could verify. This is independent work, not an official NASA product or an operational service.</p>

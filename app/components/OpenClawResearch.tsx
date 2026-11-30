@@ -1,4 +1,5 @@
 import ArticleChrome, { ArticleSection } from './ArticleChrome';
+import CaseStudySummary from './CaseStudySummary';
 import Footer from './Footer';
 import Navigation from './Navigation';
 import SiteLink from './SiteLink';
@@ -20,6 +21,11 @@ export default function OpenClawResearch() {
       details={[{label:'Author',value:'Luke Payne'},{label:'Evidence',value:'Historical offline package and disposable runtime fixtures'},{label:'Status',value:'Components demonstrated; full workflow unfinished',accent:true}]}
       contents={[{href:'#problem',label:'Why this matters'},{href:'#design',label:'Workflow and boundaries'},{href:'#case',label:'The lost-request experiment'},{href:'#evidence',label:'What the evidence supports'},{href:'#evolution',label:'What “evolutionary” means here'},{href:'#next',label:'Next test and application'},{href:'#code',label:'Follow the code and evidence'}]}>
       <div className="bic-research">
+        <CaseStudySummary
+          built="I designed an experimental local coding workflow with scoped tasks, separate project copies, and outcomes reviewers can reopen."
+          verified="In one controlled disconnect test, the known child and grandchild stopped and a second process reopened the saved failure record. Full-service recovery remains unverified."
+          inspect={<>Read the <SiteLink className="accent-link" href={recovery}>interruption experiment</SiteLink> or the <SiteLink className="accent-link" href={series}>engineering series</SiteLink>. There’s no runnable public engine release.</>}
+        />
         <ArticleSection id="problem" label="01 / Problem" title="A patch is only half the result">
           <p>On a good day, a coding agent makes a change, runs tests, and shows a diff. The problem appears when the requester disconnects during a test, or a reply disappears after the work finishes. A person needs to know whether the processes stopped, which changes exist, and whether asking again would start a second run. Seeing the same “task ended” message in all three situations would make the tool hard to trust.</p>
           <p>My design goal was bounded delegation: give the worker a specific task and explicit permissions, keep its edits in a project copy, and leave enough evidence for someone else to review the result. I’ve directed the acceptance rules and system boundaries; development and implementation are AI-assisted.</p>

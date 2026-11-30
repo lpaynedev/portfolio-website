@@ -8,8 +8,8 @@ export function StudioIntro() {
       <section className="hero" aria-labelledby="hero-title">
         <div>
           <div className="eyebrow">Software Engineer | Local AI Systems</div>
-          <h1 id="hero-title">Local AI-first development</h1>
-          <p className="intro"><strong>I&apos;m Luke.</strong> I build AI software designed to run on your own hardware. I connect models to the tools and data you already use, automate repetitive work, and test where the system is reliable before putting it to work.</p>
+          <h1 id="hero-title">I&apos;m Luke.</h1>
+          <p className="intro"><strong>I build and test AI tools that run on your own hardware.</strong> I connect models to existing software, automate repetitive steps, and measure where the results hold up.</p>
           <p className="intro mt-4">At ADNET, I built and tested Python backend services and APIs supporting NASA Goddard Space Flight Center. <SiteLink href="/resume/" className="accent-link">See my résumé</SiteLink></p>
           <div className="actions"><SiteLink className="button" href="#work">See what I’ve built</SiteLink><SiteLink className="text-link" href="/contact/">Get in touch</SiteLink></div>
           <div className="portrait-row"><Image src="/images/headshot2026.webp" alt="Luke Payne" width={43} height={43}/><div><span>Python · TypeScript · Local model evaluation</span><span>Remote, Virginia</span></div></div>
@@ -33,7 +33,7 @@ export function StudioIntro() {
             </div>
           </div>
           <figcaption>
-            <p>Ask a question about a spreadsheet and see the numbers behind the answer. This is a screenshot of my local app using its included demo data.</p>
+            <p>In this demo, a local model calls a machine-learning tool. The app shows what the tool returned so you can check it against the model’s answer.</p>
             <SiteLink className="text-link" href="/lab/llm-tool-calling-lab-first-release/">See the original run and what I found</SiteLink>
           </figcaption>
         </figure>

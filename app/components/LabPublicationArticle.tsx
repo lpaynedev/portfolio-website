@@ -18,11 +18,11 @@ function PublicationContentBlock({ block }: { block: PublicationBlock }) {
     case "barChart":
       return <PublicationVisual block={block} />;
     case "paragraph":
-      return <p>{block.text}</p>;
+      return <p className="max-w-[76ch] text-base leading-8">{block.text}</p>;
     case "list": {
       const List = block.ordered ? "ol" : "ul";
       return (
-        <List className={`${block.ordered ? "list-decimal" : "list-disc"} space-y-2 pl-5`}>
+        <List className={`${block.ordered ? "list-decimal" : "list-disc"} max-w-[76ch] space-y-2 pl-5 text-base leading-8`}>
           {block.items.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -49,9 +49,6 @@ function PublicationContentBlock({ block }: { block: PublicationBlock }) {
     case "image":
       return (
         <figure>
-          {block.caption ? (
-            <figcaption className="mb-3 text-xs font-semibold uppercase text-[var(--muted)]">{block.caption}</figcaption>
-          ) : null}
           <Image
             src={block.src}
             alt={block.alt}
@@ -59,6 +56,9 @@ function PublicationContentBlock({ block }: { block: PublicationBlock }) {
             height={block.height ?? 675}
             className="h-auto w-full border border-[var(--ink)]"
           />
+          {block.caption ? (
+            <figcaption className="mt-2 max-w-[76ch] text-sm leading-6 text-[var(--muted)]">{block.caption}</figcaption>
+          ) : null}
         </figure>
       );
     case "keyValue":
@@ -121,6 +121,8 @@ export default function LabPublicationArticle({
 }) {
   const { metadata } = publication;
   const isPreLabEngineering = publication.provenance.origin === "historical-migration";
+  const readTime = calculatePublicationReadTime(publication);
+  const summaryLabel = isPreLabEngineering ? "What this note covers" : metadata.type === "Experiment" ? "What the experiment found" : "Status and scope";
   const referenceCount = (metadata.evidence?.length ?? 0) + (publication.provenance.publicReferences?.length ?? 0);
   const details = [
     { label: "Publication type", value: metadata.type, accent: true },
@@ -136,7 +138,7 @@ export default function LabPublicationArticle({
     },
     { label: "Origin", value: provenanceOriginLabels[publication.provenance.origin] },
     { label: "Public references", value: `${referenceCount} references` },
-    { label: "Read time", value: `${calculatePublicationReadTime(publication)} min` },
+    { label: "Read time", value: `${readTime} min` },
   ];
 
   return (
@@ -149,20 +151,20 @@ export default function LabPublicationArticle({
       quote={publication.quote}
       details={[
         { label: "Project", value: metadata.project?.name ?? "Independent writing" },
-        { label: "Read time", value: `${calculatePublicationReadTime(publication)} min` },
+        { label: "Read time", value: `${readTime} min` },
       ]}
       relatedPath={`/lab/${metadata.slug}`}
       contents={[
         ...publication.sections.map((section, index) => ({ href: `#section-${index + 1}`, label: section.title })),
-        { href: "#evidence", label: "Evidence & publication details" },
+        { href: "#evidence", label: "Sources & publication details" },
       ]}
     >
       <div>
         <aside className="border-l-2 border-[var(--accent)] bg-[var(--panel)] p-5">
           <div className="text-xs font-semibold uppercase text-[var(--accent)]">
-            Finding
+            {summaryLabel}
           </div>
-          <p className="mt-2 text-sm leading-7 text-[var(--ink)]">{metadata.outcome.summary}</p>
+          <p className="mt-2 max-w-[76ch] text-base leading-8 text-[var(--ink)]">{metadata.outcome.summary}</p>
         </aside>
       </div>
 
@@ -170,7 +172,7 @@ export default function LabPublicationArticle({
         <ArticleSection
           id={`section-${sectionIndex + 1}`}
           key={`${sectionIndex}-${section.title}`}
-          label={`${String(sectionIndex).padStart(2, "0")} / ${section.title}`}
+          label={`Section ${String(sectionIndex + 1).padStart(2, "0")}`}
           title={section.title}
         >
           {section.blocks.map((block, index) => (
@@ -182,7 +184,7 @@ export default function LabPublicationArticle({
       <ArticleSection
         id="evidence"
         label={`${String(publication.sections.length).padStart(2, "0")} / Provenance`}
-        title="Evidence & Public Provenance"
+        title="Sources & publication details"
       >
         <dl className="grid grid-cols-2 gap-4 border-y border-[var(--rule)] py-4">
           {details.map((detail) => <div key={detail.label}><dt className="text-xs uppercase">{detail.label}</dt><dd className="mt-1 font-semibold text-[var(--ink)]">{detail.value}</dd></div>)}

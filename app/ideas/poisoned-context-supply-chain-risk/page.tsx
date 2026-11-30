@@ -45,6 +45,11 @@ export default function PoisonedContextSupplyChainRisk() {
         eyebrow="SEC-001 / Safety / Security"
         title="Poisoned Context Is the New Supply Chain Risk"
         subtitle="As models read from the web, repos, docs, and tickets, prompt injection and data poisoning become engineering problems, not just security trivia."
+        contents={[
+          { href: "#context-sources", label: "Where context comes from" },
+          { href: "#controls", label: "Defensive controls" },
+          { href: "#practical-bar", label: "Practical checklist" },
+        ]}
         quote="When context becomes executable influence, context deserves the same suspicion we already apply to dependencies, secrets, and build steps."
       >
         <ArticleSection label="00 / Premise" title="Context Is Now an Attack Surface">
@@ -60,7 +65,7 @@ export default function PoisonedContextSupplyChainRisk() {
           </p>
         </ArticleSection>
 
-        <ArticleSection label="01 / Surfaces" title="Where Poisoned Context Enters">
+        <ArticleSection id="context-sources" label="01 / Surfaces" title="Where Poisoned Context Enters">
           <div className="border-b-2 border-[var(--ink)]">
             {contextRisks.map((risk, index) => (
               <NumberedPanel key={risk.title} number={String(index + 1).padStart(2, "0")} title={risk.title}>
@@ -70,7 +75,7 @@ export default function PoisonedContextSupplyChainRisk() {
           </div>
         </ArticleSection>
 
-        <ArticleSection label="02 / Controls" title="Engineering Controls">
+        <ArticleSection id="controls" label="02 / Controls" title="Engineering Controls">
           <p>
             The practical response is context hygiene. Systems should label source trust, separate instructions from
             retrieved data, quote untrusted text instead of executing it as policy, and require confirmation before
@@ -83,7 +88,7 @@ export default function PoisonedContextSupplyChainRisk() {
           </p>
         </ArticleSection>
 
-        <ArticleSection label="03 / Standard" title="A Practical Bar">
+        <ArticleSection id="practical-bar" label="03 / Standard" title="A Practical Bar">
           <ul className="list-disc space-y-2 pl-5">
             <li>Classify context by source and trust level before injecting it into model calls.</li>
             <li>Keep system and developer instructions separate from retrieved or user-controlled text.</li>

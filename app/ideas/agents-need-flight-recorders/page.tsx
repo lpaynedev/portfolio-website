@@ -45,6 +45,11 @@ export default function AgentsNeedFlightRecorders() {
         eyebrow="OBS-001 / Systems / Observability"
         title="Agents Need Flight Recorders"
         subtitle="Why autonomous systems need logs, traces, replay, and human-readable decision trails before they need more autonomy."
+        contents={[
+          { href: "#what-to-record", label: "What to record" },
+          { href: "#human-review", label: "What makes a run reviewable" },
+          { href: "#practical-bar", label: "Practical checklist" },
+        ]}
         quote="Before an agent can be trusted to act, it has to be possible to understand what it did, what it saw, and why it kept going."
       >
         <ArticleSection label="00 / Premise" title="Autonomy Without Evidence Is Fragile">
@@ -59,7 +64,7 @@ export default function AgentsNeedFlightRecorders() {
           </p>
         </ArticleSection>
 
-        <ArticleSection label="01 / Recorder" title="What the Flight Recorder Captures">
+        <ArticleSection id="what-to-record" label="01 / Recorder" title="What the Flight Recorder Captures">
           <div className="border-b-2 border-[var(--ink)]">
             {recorderLayers.map((layer, index) => (
               <NumberedPanel key={layer.title} number={String(index + 1).padStart(2, "0")} title={layer.title}>
@@ -69,7 +74,7 @@ export default function AgentsNeedFlightRecorders() {
           </div>
         </ArticleSection>
 
-        <ArticleSection label="02 / Review" title="Responsible Autonomy Is Reviewable">
+        <ArticleSection id="human-review" label="02 / Review" title="Responsible Autonomy Is Reviewable">
           <p>
             Reviewability changes the engineering culture around agents. Bugs stop being mysterious one-off transcripts.
             Product decisions become traceable. Security reviews can inspect which context entered the prompt. Evaluation
@@ -81,7 +86,7 @@ export default function AgentsNeedFlightRecorders() {
           </p>
         </ArticleSection>
 
-        <ArticleSection label="03 / Standard" title="A Practical Bar">
+        <ArticleSection id="practical-bar" label="03 / Standard" title="A Practical Bar">
           <ul className="list-disc space-y-2 pl-5">
             <li>Every run should have a stable identifier that follows it across services.</li>
             <li>Every tool call should record its input boundary, output boundary, and error state.</li>

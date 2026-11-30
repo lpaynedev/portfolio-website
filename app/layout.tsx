@@ -3,15 +3,15 @@ import "./studio.css";
 import type { Metadata } from "next";
 
 const portfolioDescription =
-  "Python APIs, TypeScript applications and applied AI projects with inspectable evidence and clear boundaries.";
+  "Python and TypeScript software, independent research in local AI systems, and published evaluations of model tool use.";
 const portfolioSocialImage = "/images/headshot2026.webp";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lukepayne.web.app"),
-  title: "Luke Payne - Software Engineer",
-  description: "Luke Payne’s software engineering portfolio: Python APIs, TypeScript applications, retrieval and LLM tool use.",
+  title: "Luke Payne | Software Engineer & Local AI Systems",
+  description: portfolioDescription,
   openGraph: {
-    title: "Luke Payne - Software Engineer | Python, TypeScript and Applied AI",
+    title: "Luke Payne | Software Engineer & Local AI Systems",
     description: portfolioDescription,
     type: "website",
     siteName: "Luke Payne Portfolio",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Luke Payne - Software Engineer | Python, TypeScript and Applied AI",
+    title: "Luke Payne | Software Engineer & Local AI Systems",
     description: portfolioDescription,
     images: [portfolioSocialImage],
   },
@@ -36,8 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{__html: "try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme')==='ink'?'ink':'paper'}catch{document.documentElement.dataset.theme='paper'}"}} /></head>
+    <html lang="en">
       <body>{children}</body>
     </html>
   );

@@ -16,6 +16,8 @@ export const metadata: Metadata = {
 export default function WritingIndex() {
   const { current, preLabEngineering, ideas } = getLabPublicationCollections();
   const groups = Array.from(new Set(current.map((publication) => publication.project?.name ?? "Independent experiments")));
+  const toolLab = current.find((publication) => publication.slug === "llm-tool-calling-lab-first-release");
+  const openClaw = current.find((publication) => publication.slug === "openclaw-engine-progress");
   return (
     <div className="portfolio-shell">
       <Navigation />
@@ -23,13 +25,25 @@ export default function WritingIndex() {
         <section data-screen-label="Writing" className="py-6 md:py-12">
           <header className="border-t-2 border-[var(--ink)] pt-5">
             <h1 className="text-4xl font-bold uppercase leading-tight md:text-6xl">Writing &amp; experiments</h1>
-            <p className="mt-4 max-w-3xl text-base leading-8 text-[var(--muted)]">What I built, what I measured, and what changed my mind. Start with a project below or explore the earlier writing.</p>
+            <p className="mt-4 max-w-3xl text-base leading-8 text-[var(--muted)]">What I built, what I measured, and what changed my mind. The Tool Calling Lab reports an experiment; the OpenClaw series follows engineering decisions and the checks behind them.</p>
             <nav aria-label="Writing collections" className="mt-5 flex flex-wrap gap-3">
               <a href="#current-publications" className="mono-button">Project writing</a>
               <a href="#archive" className="mono-button">Earlier writing</a>
               <Link href="/ideas" className="mono-button">Ideas archive</Link>
             </nav>
           </header>
+          {toolLab || openClaw ? <div className="mt-7 grid gap-4 sm:grid-cols-2" aria-label="Start reading">
+            {toolLab ? <article className="border border-[var(--rule)] p-4">
+              <p className="text-xs font-semibold uppercase text-[var(--muted)]">Start with a measured result</p>
+              <Link href={toolLab.href} className="accent-link mt-2 inline-block font-semibold">Did more planning help a model use its tools?</Link>
+              <p className="mt-2 text-sm leading-6 text-[var(--muted)]">See what passed, what failed, and why a successful model fit did not guarantee a useful answer.</p>
+            </article> : null}
+            {openClaw ? <article className="border border-[var(--rule)] p-4">
+              <p className="text-xs font-semibold uppercase text-[var(--muted)]">Start with an engineering series</p>
+              <Link href={openClaw.href} className="accent-link mt-2 inline-block font-semibold">How do you tell whether a background task really stopped?</Link>
+              <p className="mt-2 text-sm leading-6 text-[var(--muted)]">Start with the OpenClaw series guide, then follow the notes on cancellation, startup checks, and what remains unfinished.</p>
+            </article> : null}
+          </div> : null}
           <DraftArticleLink />
           <section id="current-publications" data-publication-era="current" className="mt-10">
             <div className="flex flex-wrap items-baseline justify-between gap-3 border-t-2 border-[var(--ink)] pt-5">
@@ -40,17 +54,20 @@ export default function WritingIndex() {
               const entries = current.filter((publication) => (publication.project?.name ?? "Independent experiments") === name);
               const isOpenClaw = name === "OpenClaw Evolutionary Coding Lab";
               const overview = entries.find((publication) => publication.slug === "openclaw-engine-progress");
+              const firstChapter = (title: string) => Number(title.match(/^(\d+)\./)?.[1] ?? Number.MAX_SAFE_INTEGER);
+              const articles = entries.filter((publication) => publication !== overview);
+              if (isOpenClaw) articles.sort((left, right) => firstChapter(left.title) - firstChapter(right.title));
               return (
                 <section key={name} className="mt-8 border border-[var(--rule)] p-5 md:p-7">
                   <h3 className="text-xl font-bold">{name}</h3>
                   {isOpenClaw ? (
-                    <p className="mt-3 max-w-3xl text-sm leading-7 text-[var(--muted)]">An experimental coding workflow. Start with the overview, then follow eight engineering notes from the same snapshot. The complete coding demonstration remains unfinished.</p>
+                    <p className="mt-3 max-w-3xl text-sm leading-7 text-[var(--muted)]">An experimental coding workflow. The overview sets the scope; the numbered notes below follow the work in reading order. The complete coding demonstration remains unfinished.</p>
                   ) : name === "LLM Tool Calling Lab" ? (
                     <p className="mt-3 max-w-3xl text-sm leading-7 text-[var(--muted)]">A local ML chatbot and a controlled comparison. Added planning showed no observed completion benefit in the frozen synthetic campaign. <Link href="/projects/llm-tool-calling-lab" className="accent-link">Read the short case study -&gt;</Link></p>
                   ) : null}
                   {overview ? <Link href={overview.href} className="mono-button primary my-5">Start here: series overview -&gt;</Link> : null}
                   <ol className="mt-4 divide-y divide-[var(--rule)]">
-                    {entries.filter((publication) => publication !== overview).map((publication) => (
+                    {articles.map((publication) => (
                       <li key={publication.id} className="py-4">
                         <Link href={publication.href} className="accent-link inline-block py-1 font-semibold">{publication.title} -&gt;</Link>
                         <p className="mt-2 text-sm leading-7 text-[var(--muted)]">{publication.description}</p>

@@ -6,61 +6,67 @@ import { ideas } from "../data/portfolio";
 
 export const metadata: Metadata = {
   title: "Research & Ideas Archive | Luke Payne",
-  description: "Engineering thoughts, research notes, systems thinking, and speculative writing retained separately from current experiment publications.",
+  description: "Earlier engineering notes on evaluation, observability, and responsible autonomy, with speculative essays archived separately.",
   alternates: {
     canonical: "/ideas/",
   },
 };
 
+const practicalSummary: Record<string, { label: string; description: string }> = {
+  "OBS-001": {
+    label: "Observability",
+    description: "What to record so a person can reconstruct an agent run and tell where it went wrong.",
+  },
+  "EVAL-001": {
+    label: "Evaluation",
+    description: "Five checks for judging model output consistently, including what to look for beyond fluency.",
+  },
+  "SEC-001": {
+    label: "Defensive systems design",
+    description: "How to separate retrieved context from instructions and keep its origin visible during review.",
+  },
+};
+
 export default function Ideas() {
+  const practical = ideas.filter((idea) => practicalSummary[idea.id]);
+  const archived = ideas.filter((idea) => !practicalSummary[idea.id]);
   return (
     <div className="portfolio-shell">
       <Navigation />
-
       <main id="main-content" className="portfolio-content container">
         <section data-screen-label="Ideas Archive" className="py-12 md:py-16">
-          <div className="flex flex-col gap-3 border-t-2 border-[var(--ink)] pt-5 md:flex-row md:items-baseline md:justify-between">
-            <h1 className="text-4xl font-bold uppercase md:text-5xl">Research &amp; Ideas Archive</h1>
-            <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold uppercase text-[var(--muted)]">
-              <span>Research notes / retained archive</span>
-              <Link href="/lab" className="accent-link">
-                Writing & Experiments -&gt;
-              </Link>
-            </div>
-          </div>
+          <header className="border-t-2 border-[var(--ink)] pt-5">
+            <Link href="/lab/" className="accent-link inline-block py-2 text-sm font-semibold">Back to Writing &amp; Experiments</Link>
+            <h1 className="mt-4 text-4xl font-bold uppercase md:text-5xl">Research &amp; Ideas Archive</h1>
+            <p className="mt-5 max-w-3xl text-base leading-8 text-[var(--muted)]">
+              Earlier notes on building systems people can inspect and evaluate. These are design arguments and working principles, not reports of completed experiments.
+            </p>
+          </header>
 
-          <p className="mt-6 max-w-3xl text-base leading-8 text-[var(--muted)]">
-            Notes on AI-first software engineering, responsible autonomy, evaluation, observability, and speculative
-            safety. Some pieces are practical field notes; others are thought experiments for stress-testing how complex
-            systems fail. They remain discoverable from Writing & Experiments but do not appear in its Current Publications
-            register.
-          </p>
+          <section className="mt-10 border-t-2 border-[var(--ink)] pt-5" aria-labelledby="practical-ideas">
+            <h2 id="practical-ideas" className="text-xl font-bold uppercase">Engineering notes</h2>
+            <ul className="mt-5 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
+              {practical.map((idea) => (
+                <li key={idea.id} className="grid gap-2 py-5 md:grid-cols-[150px_1fr] md:gap-6">
+                  <span className="pt-1 text-xs font-semibold uppercase text-[var(--muted)]">{practicalSummary[idea.id].label}</span>
+                  <div>
+                    <h3><Link href={idea.href} className="accent-link inline-block py-1 text-lg font-semibold">{idea.title}</Link></h3>
+                    <p className="mt-1 max-w-2xl text-sm leading-7 text-[var(--muted)]">{practicalSummary[idea.id].description}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-          <div className="mt-12 border-b-2 border-[var(--ink)]">
-            {ideas.map((idea, index) => (
-              <Link
-                key={idea.id}
-                href={idea.href}
-                className={`grid gap-6 border-t ${
-                  index === 0 ? "border-[var(--ink)] border-t-2" : "border-[var(--rule)]"
-                } py-8 transition-colors hover:bg-[var(--paper-deep)] md:grid-cols-[150px_1fr_auto] md:items-start`}
-              >
-                <div className="space-y-2 text-xs font-semibold uppercase text-[var(--muted)]">
-                  <div className="text-[var(--ink)]">{idea.id}</div>
-                  <div>{idea.type}</div>
-                  <div className="text-[var(--accent)]">{idea.theme}</div>
-                </div>
-                <div className="max-w-3xl">
-                  <h2 className="text-2xl font-bold">{idea.title}</h2>
-                  <p className="mt-3 text-sm leading-7 text-[var(--muted)]">{idea.description}</p>
-                </div>
-                <div className="text-xs font-semibold uppercase text-[var(--accent)]">Read -&gt;</div>
-              </Link>
-            ))}
-          </div>
+          {archived.length ? <details className="mt-7 border-y border-[var(--rule)] py-3">
+            <summary className="cursor-pointer py-2 text-sm font-semibold">Earlier speculative essays</summary>
+            <p className="mt-2 text-sm leading-7 text-[var(--muted)]">Retained as historical thought experiments, not evidence or engineering guidance.</p>
+            <ul className="mt-3 space-y-2">
+              {archived.map((idea) => <li key={idea.id}><Link href={idea.href} className="accent-link inline-block py-1 text-sm">{idea.title}</Link></li>)}
+            </ul>
+          </details> : null}
         </section>
       </main>
-
       <Footer />
     </div>
   );

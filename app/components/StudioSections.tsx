@@ -7,45 +7,56 @@ export function StudioIntro() {
     return <>
       <section className="hero" aria-labelledby="hero-title">
         <div>
-          <div className="eyebrow">Software Engineer / Python, TypeScript &amp; Applied AI</div>
-          <h1 id="hero-title">Useful software.<br /><em>Practical</em> AI.</h1>
-          <p className="intro"><strong>I&apos;m Luke Payne.</strong> I build Python APIs and TypeScript applications. My applied AI projects explore retrieval, natural-language interfaces and LLM use of specialized machine-learning tools. My professional background includes SaaS features, scientific software, data pipelines and C++ simulation.</p>
-          <div className="actions"><SiteLink className="button" href="#work">Explore selected projects <span aria-hidden="true">↘</span></SiteLink><SiteLink className="text-link" href="/resume/">Read my résumé</SiteLink></div>
-          <div className="portrait-row"><Image src="/images/headshot2026.webp" alt="Luke Payne" width={43} height={43}/><div><span>Python APIs · TypeScript applications · Applied AI</span><span>Remote, Virginia</span></div></div>
+          <div className="eyebrow">Software Engineer | Local AI Systems</div>
+          <h1 id="hero-title">I build AI tools<br />that <em>cut the busywork.</em></h1>
+          <p className="intro"><strong>I&apos;m Luke Payne.</strong> I build tools that help teams find answers in their documents and automate repetitive steps. If the work needs to stay on your own hardware, I can build around local models and test where they’re reliable.</p>
+          <div className="actions"><SiteLink className="button" href="#work">See what I’ve built</SiteLink><SiteLink className="text-link" href="/contact/">Get in touch</SiteLink></div>
+          <div className="portrait-row"><Image src="/images/headshot2026.webp" alt="Luke Payne" width={43} height={43}/><div><span>Python · TypeScript · Local model evaluation</span><span>Remote, Virginia</span></div></div>
         </div>
-        <div className="studio">
-          <div className="studio-art">
-            <span className="studio-label">SOFTWARE / MODELS / EVIDENCE</span>
-            <svg viewBox="0 0 500 465" role="img" aria-labelledby="map-title map-desc">
-              <title id="map-title">Software, models and evidence</title><desc id="map-desc">An editorial illustration of software interfaces, machine-learning tools and inspectable results. It is not measured project output.</desc>
-              <g fill="none" stroke="currentColor"><circle cx="250" cy="235" r="137" opacity=".25"/><circle className="orbit" cx="250" cy="235" r="173" strokeDasharray="2 19" opacity=".45"/><path d="M250 109 367 303 132 303Z" opacity=".55"/><path d="M250 109V235L367 303M250 235 132 303" strokeDasharray="4 5" opacity=".6"/><circle cx="250" cy="235" r="8" fill="#f8c27c" stroke="none"/></g>
-              <g transform="translate(209 69)" fill="#f3f0e8"><rect width="26" height="26" rx="3"/><rect x="38" width="26" height="26" rx="3" opacity=".5"/><rect y="38" width="26" height="26" rx="3" opacity=".5"/><rect x="38" y="38" width="26" height="26" rx="3"/></g>
-              <g transform="translate(328 260)" stroke="#f3f0e8" fill="none" strokeWidth="2"><ellipse cx="38" cy="40" rx="38" ry="14"/><ellipse cx="38" cy="40" rx="38" ry="14" transform="rotate(60 38 40)"/><ellipse cx="38" cy="40" rx="38" ry="14" transform="rotate(120 38 40)"/><circle cx="38" cy="40" r="4" fill="#f8c27c" stroke="none"/></g>
-              <g transform="translate(99 274)" fill="none" stroke="#f3f0e8" strokeWidth="2"><rect width="63" height="52" rx="4"/><path d="m12 15 10 10-10 10m20 0h17"/></g>
-              <g fill="currentColor" fontFamily="Consolas,monospace" fontSize="12"><text x="241" y="160" textAnchor="middle">01 / BUILD</text><text x="121" y="352" textAnchor="middle">03 / INSPECT</text><text x="366" y="352" textAnchor="middle">02 / MODELS</text></g>
-            </svg>
-            <div className="studio-foot"><span>TOOLS · LEARNING · EVIDENCE</span><span>↗</span></div>
+        <figure className="hero-proof">
+          <div className="hero-proof-frame">
+            <div className="hero-proof-header">
+              <span className="eyebrow">A tool I built</span>
+              <span className="hero-proof-label">Local run · Synthetic data</span>
+            </div>
+            <h2>LLM Tool Calling Lab</h2>
+            <SiteLink className="hero-proof-image" href="/lab/llm-tool-calling-lab-first-release/" aria-label="See the original Tool Calling Lab screenshot and results">
+              <Image
+                src="/images/lab/llm-tool-calling-lab/01-question-and-evidence.png"
+                alt="Actual Tool Calling Lab screenshot: a question about a dataset, the model’s answer and an evidence table with validation error."
+                width={1440}
+                height={1050}
+                priority
+                sizes="(max-width: 700px) 90vw, 480px"
+              />
+            </SiteLink>
           </div>
-          <div className="sticker">Build clearly.<br />Show the evidence.</div>
-          <div className="art-caption"><span className="arrow" aria-hidden="true">↳</span><span>Useful interfaces. Clear boundaries.<br />Results a person can inspect.</span></div>
-        </div>
+          <figcaption>
+            <p>Ask a question about a spreadsheet and see the numbers behind the answer. This is a screenshot of my local app using its included demo data.</p>
+            <SiteLink className="text-link" href="/lab/llm-tool-calling-lab-first-release/">See the original run and what I found</SiteLink>
+          </figcaption>
+        </figure>
       </section>
 
       </>;
 }
 export function FlagshipWork() {
-  const selected = ["llm-tool-calling-lab", "nasa-cmr-agent"].map(id => projects.find(project => project.id === id)!);
+  const lab = projects.find(project => project.id === "llm-tool-calling-lab")!;
   return <section className="work selected-work" id="work" aria-labelledby="work-title">
-    <div className="section-top"><h2 id="work-title">Applied AI, made concrete.</h2><span className="eyebrow">Two selected projects / public source</span></div>
-    <div className="selected-grid">{selected.map((project, index) => <article className="selected-card" key={project.id}>
-      <p className="eyebrow">0{index + 1} / {project.status}</p>
-      <h3>{project.title}</h3>
-      <p>{project.description}</p>
-      <div className="selected-tags">{project.tags.slice(0, 5).join(" / ")}</div>
-      <div className="project-actions"><SiteLink href={project.caseStudyUrl}>Read the case study ↗</SiteLink>{project.githubUrl && <SiteLink href={project.githubUrl}>Inspect the source ↗</SiteLink>}</div>
-      <p className="selected-boundary">{project.id === "llm-tool-calling-lab" ? "Experimental application. The published evaluation uses synthetic data; improved general reasoning and production reliability are not established." : "Independent prototype using public NASA APIs, not an official NASA product or an operational service."}</p>
-    </article>)}</div>
-    <div className="actions"><SiteLink className="text-link" href="/resume/">Professional experience and technical skills →</SiteLink></div>
+    <div className="section-top"><h2 id="work-title">Independent Research in Local AI</h2><span className="eyebrow">Featured experiment / v0.1.0</span></div>
+    <article className="selected-card local-research-card" aria-labelledby="local-lab-title">
+      <div>
+        <p className="eyebrow">Tool use / Evaluation</p>
+        <h3 id="local-lab-title">{lab.title}</h3>
+        <p>Can a local language model use a specialized ML model, then explain the result correctly? I built a test bed that scores tool execution separately from the answer so a valid model fit doesn’t hide a bad explanation.</p>
+        <div className="project-actions"><SiteLink href={lab.caseStudyUrl}>Read the case study ↗</SiteLink><SiteLink href="/lab/llm-tool-calling-lab-first-release/">Read the evaluation ↗</SiteLink></div>
+      </div>
+      <aside className="local-research-evidence" aria-label="Published evaluation result">
+        <p className="eyebrow">What the published experiment showed</p>
+        <dl><div><dt>Generic instructions</dt><dd>33/48</dd></div><div><dt>Added planning instructions</dt><dd>31/48</dd></div></dl>
+        <p>Added planning didn’t improve pass rates in this synthetic benchmark. These results are from one backend, not a test of general reasoning or production reliability.</p>
+      </aside>
+    </article>
   </section>;
 }
 
@@ -85,11 +96,11 @@ export function SupportingWork() {
     <div className="eyebrow">More software and experiments</div><h2 id="supporting-title">Other work to explore.</h2>
     <p className="supporting-intro">Additional product prototypes and research experiments, with their current limits documented.</p>
     {[
+      { title: "Earth Science Metadata Agent", status: "Independent prototype / public NASA APIs", description: "Turns plain-language questions into public metadata searches. Not an official NASA product or an operational service.", href: "/projects/nasa-cmr-agent/" },
       { title: "AutoAgent", status: "Experimental local application", description: "Local code critiques, structured findings, SQLite feedback and retrieval of earlier examples. Model and retrieval errors remain visible.", href: "/projects/autoagent/" },
-      { title: "Fuguely", status: "Private-source prototype / public case study", description: "Music-teacher scheduling, student rosters, invitations, communication and billing workflows.", href: "/projects/fuguely/" },
       { title: "Brain in Computer (BiC)", status: "Research prototype", description: "Controlled experiments with a small neural learner, verified curricula and explicit learning and retention limits.", href: "/projects/bic/" },
       { title: "OpenClaw Evolutionary Coding Lab", status: "Active engineering / incomplete integration", description: "Bounded coding work, interruption recovery and inspectable outcomes. A complete integrated coding workflow remains unfinished.", href: "/projects/openclaw-evolutionary-lab/" },
-    ].map(project => <article className="support-row" key={project.title}><div><h3>{project.title}</h3><span className="small-status">{project.status}</span></div><p>{project.description}</p><SiteLink href={project.href}>Read case study ↗</SiteLink></article>)}
+    ].map(project => <article className="support-row" key={project.title}><div><h3>{project.title}</h3><span className="small-status">{project.status}</span></div><p>{project.description}</p><SiteLink href={project.href} aria-label={'Read case study: ' + project.title}>Read case study ↗</SiteLink></article>)}
   </section>;
 }
 export function WorkingNotes() {
@@ -97,6 +108,6 @@ export function WorkingNotes() {
         <div><span className="plan-badge">On the drawing board · not built</span><h2 id="next-title">An alert is a starting point.<br />What comes next?</h2><p>The next Lab direction is automatic composition of different ML tools. The product hypothesis: a local telemetry workbench where metrics and an alert lead to evidence, uncertainty, and useful next checks.</p><p>Changing-condition anomaly detection comes first, with regime prediction as a transfer task. The planned 40–60-hour first milestone still needs an implementation and evaluation.</p><SiteLink className="text-link" href="/lab/llm-tool-calling-lab-first-release/">Start with what v0.1 actually tested ↗</SiteLink></div>
         <div className="flow"><div className="flow-head"><span>PROPOSED EXPERIENCE</span><span>NO LIVE RESULTS</span></div><div className="flow-box"><span>01</span>Bring metrics + an alert</div><div className="flow-arrow" aria-hidden="true">↓</div><div className="flow-box"><span>02</span>Investigate with bounded ML tools</div><div className="flow-arrow" aria-hidden="true">↓</div><div className="flow-box"><span>03</span>Inspect evidence, uncertainty &amp; next checks</div><small>v0.1 compared estimator selection.<br />Automatic model composition is future work.</small></div>
       </section>
-      <section className="about" id="about" aria-labelledby="about-title"><div><div className="eyebrow">A note on how I work</div><h2 id="about-title">Curiosity needs<br />something to push against.</h2></div><div><p>I build software around models: APIs, retrieval workflows, useful interfaces and results that can be inspected.</p><p><strong>My focus is practical AI application engineering.</strong> Clear interfaces, testing and honest limits help turn an interesting prototype into something that can be evaluated and improved.</p><p>I use AI-assisted development to explore implementations. I want the decisions, trade-offs, and limits to be as inspectable as the code.</p></div></section>
+      <section className="about" id="about" aria-labelledby="about-title"><div><div className="eyebrow">A note on how I work</div><h2 id="about-title">Curiosity needs<br />something to push against.</h2></div><div><p>I build software around models: APIs, retrieval workflows, useful interfaces and results that can be inspected.</p><p><strong>My research focus is local AI systems.</strong> Clear interfaces, testing and honest limits help turn an interesting prototype into something that can be evaluated and improved.</p><p>I use AI-assisted development to explore implementations. I want the decisions, trade-offs, and limits to be as inspectable as the code.</p></div></section>
     </>;
 }

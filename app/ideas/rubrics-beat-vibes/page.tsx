@@ -45,6 +45,11 @@ export default function RubricsBeatVibes() {
         eyebrow="EVAL-001 / Practice / Evaluation"
         title="Rubrics Beat Vibes: Evaluating LLM Output"
         subtitle="A short note on why LLM evaluation should be structured, repeatable, and boring enough to trust."
+        contents={[
+          { href: "#rubric", label: "Five rubric checks" },
+          { href: "#workflow", label: "Evidence to keep" },
+          { href: "#practical-bar", label: "Practical checklist" },
+        ]}
         quote="If an evaluation cannot be repeated by another reviewer, it is probably a reaction, not a measurement."
       >
         <ArticleSection label="00 / Premise" title="Fluency Is Not Quality">
@@ -59,7 +64,7 @@ export default function RubricsBeatVibes() {
           </p>
         </ArticleSection>
 
-        <ArticleSection label="01 / Checks" title="A Small Evaluation Rubric">
+        <ArticleSection id="rubric" label="01 / Checks" title="A Small Evaluation Rubric">
           <div className="border-b-2 border-[var(--ink)]">
             {rubricChecks.map((check, index) => (
               <NumberedPanel key={check.title} number={String(index + 1).padStart(2, "0")} title={check.title}>
@@ -69,7 +74,7 @@ export default function RubricsBeatVibes() {
           </div>
         </ArticleSection>
 
-        <ArticleSection label="02 / Workflow" title="Evaluation Should Produce Evidence">
+        <ArticleSection id="workflow" label="02 / Workflow" title="Evaluation Should Produce Evidence">
           <p>
             A useful evaluation workflow stores examples, reviewer notes, expected behavior, scored dimensions, and model
             or prompt versions. That evidence lets a team answer practical questions: did the new prompt improve factual
@@ -81,7 +86,7 @@ export default function RubricsBeatVibes() {
           </p>
         </ArticleSection>
 
-        <ArticleSection label="03 / Standard" title="A Practical Bar">
+        <ArticleSection id="practical-bar" label="03 / Standard" title="A Practical Bar">
           <ul className="list-disc space-y-2 pl-5">
             <li>Define success before comparing outputs.</li>
             <li>Use the same examples across model and prompt changes.</li>

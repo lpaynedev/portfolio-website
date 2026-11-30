@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import SiteLink from "../../components/SiteLink";
-import BiCDemo from "../../components/BiCDemo";
+import BiCResearch from "../../components/BiCResearch";
+import EarthScienceResearch from "../../components/EarthScienceResearch";
+import AutoAgentResearch from "../../components/AutoAgentResearch";
+import OpenClawResearch from "../../components/OpenClawResearch";
+import ToolCallingResearch from "../../components/ToolCallingResearch";
+import ArchivedProjectResearch from "../../components/ArchivedProjectResearch";
 import { notFound } from "next/navigation";
 import ArticleChrome, { ArticleSection, NumberedPanel } from "../../components/ArticleChrome";
 import Footer from "../../components/Footer";
@@ -34,6 +39,14 @@ export default function ProjectCaseStudyPage({ params }: ProjectCaseStudyPagePro
   if (!project) {
     notFound();
   }
+
+  if (project.id === "llm-tool-calling-lab") return <ToolCallingResearch />;
+  if (project.id === "bic") return <BiCResearch />;
+  if (project.id === "nasa-cmr-agent") return <EarthScienceResearch />;
+  if (project.id === "autoagent") return <AutoAgentResearch />;
+  if (project.id === "openclaw-evolutionary-lab") return <OpenClawResearch />;
+
+  if (["autopycode", "document-qa-chatbot", "smart-image-insights", "fuguely"].includes(project.id)) return <ArchivedProjectResearch project={project} />;
 
   const demoUrl = project.demoUrl && project.demoUrl !== "#demo" ? project.demoUrl : undefined;
 
@@ -83,7 +96,6 @@ export default function ProjectCaseStudyPage({ params }: ProjectCaseStudyPagePro
           </p>
         ) : null}
 
-        {project.id === 'bic' && <figure className="artifact mt-8"><div className="artifact-top"><span>RECORDED CPU DEMO</span><span>REPLAY / NOT LIVE INFERENCE</span></div><BiCDemo/><figcaption>Actual published observation record. Illustrations, not a benchmark; the research candidate failed the full promotion gate.</figcaption></figure>}
         <ArticleSection id="problem" label="00 / Problem" title="Problem">
           <p>{project.caseStudy.problem}</p>
         </ArticleSection>

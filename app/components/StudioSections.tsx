@@ -8,8 +8,8 @@ export function StudioIntro() {
       <section className="hero" aria-labelledby="hero-title">
         <div>
           <div className="eyebrow">Software Engineer | Local AI Systems</div>
-          <h1 id="hero-title">I build AI tools<br />that <em>cut the busywork.</em></h1>
-          <p className="intro"><strong>I&apos;m Luke Payne.</strong> I build tools that help teams find answers in their documents and automate repetitive steps. If the work needs to stay on your own hardware, I can build around local models and test where they’re reliable.</p>
+          <h1 id="hero-title">Local AI-first development</h1>
+          <p className="intro"><strong>I&apos;m Luke.</strong> I build AI software designed to run on your own hardware. I connect models to the tools and data you already use, automate repetitive work, and test where the system is reliable before putting it to work.</p>
           <div className="actions"><SiteLink className="button" href="#work">See what I’ve built</SiteLink><SiteLink className="text-link" href="/contact/">Get in touch</SiteLink></div>
           <div className="portrait-row"><Image src="/images/headshot2026.webp" alt="Luke Payne" width={43} height={43}/><div><span>Python · TypeScript · Local model evaluation</span><span>Remote, Virginia</span></div></div>
         </div>

@@ -18,6 +18,7 @@ export default function EvolutionaryCodingLesson() {
       contents={[{href:'#try',label:'Try the prompt'},{href:'#lineage',label:'Follow the revision'},{href:'#loop',label:'Understand the loop'},{href:'#next',label:'The next experiment'}]}>
       <div className="bic-research">
         <ArticleSection id="try" label="01 / Try it" title="Start with a test that can fail">
+          <p><a className="accent-link" href="https://github.com/lpaynedev/evolutionary-coding-lab">View source and replay the demo on GitHub →</a></p>
           <p>I ran this in OpenClaw Windows Companion with the Evolutionary Coding Lab connected to local Qwen 27B. The task was a Python word counter with a known bug. Here’s the exact prompt I used:</p>
           <blockquote className="border-l-4 border-[var(--ink)] pl-4">{prompt}</blockquote>
           <p>The rule is simple: a word is a contiguous run of ASCII letters. The Kelvin sign <code>K</code> is not an ASCII letter, so <code>AKB</code> should count as <code>a</code> and <code>b</code>. The original lowercased the character first. Python turns <code>K</code> into <code>k</code>, so the counter saw one word, <code>akb</code>.</p>
@@ -60,7 +61,7 @@ export default function EvolutionaryCodingLesson() {
             <figcaption>Planned research, not a completed result. The model weights and evaluator stay fixed; only the lab’s repair instructions can change.</figcaption>
           </figure>
           <p>A repair changes one program. This next experiment asks whether the lab can change how it works and fix more problems it has never seen. That’s the step toward recursive self-improvement I want to test on local hardware.</p>
-          <p>I’ll add the standalone source and replay instructions here when the repository is public.</p>
+          
         </ArticleSection>
       </div>
     </ArticleChrome>

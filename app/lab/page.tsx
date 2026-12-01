@@ -14,7 +14,8 @@ export const metadata: Metadata = {
 };
 
 export default function WritingIndex() {
-  const { current, preLabEngineering, ideas } = getLabPublicationCollections();
+  const { current: allCurrent, preLabEngineering, ideas } = getLabPublicationCollections();
+  const current = allCurrent.filter(p => p.project?.name !== "OpenClaw Evolutionary Coding Lab");
   const groups = Array.from(new Set(current.map((publication) => publication.project?.name ?? "Independent experiments")));
   const toolLab = current.find((publication) => publication.slug === "llm-tool-calling-lab-first-release");
   const openClaw = current.find((publication) => publication.slug === "openclaw-engine-progress");
@@ -25,7 +26,7 @@ export default function WritingIndex() {
         <section data-screen-label="Writing" className="py-6 md:py-12">
           <header className="border-t-2 border-[var(--ink)] pt-5">
             <h1 className="text-4xl font-bold uppercase leading-tight md:text-6xl">Writing &amp; experiments</h1>
-            <p className="mt-4 max-w-3xl text-base leading-8 text-[var(--muted)]">What I built, what I measured, and what changed my mind. The Tool Calling Lab reports an experiment; the OpenClaw series follows engineering decisions and the checks behind them.</p>
+            <p className="mt-4 max-w-3xl text-base leading-8 text-[var(--muted)]">What I built, what I measured, and what changed my mind. Start with a local coding tutorial or the measured Tool Calling Lab experiment.</p>
             <nav aria-label="Writing collections" className="mt-5 flex flex-wrap gap-3">
               <a href="#current-publications" className="mono-button">Project writing</a>
               <a href="#archive" className="mono-button">Earlier writing</a>
@@ -39,11 +40,16 @@ export default function WritingIndex() {
               <p className="mt-2 text-sm leading-6 text-[var(--muted)]">See what passed, what failed, and why a successful model fit did not guarantee a useful answer.</p>
             </article> : null}
             {openClaw ? <article className="border border-[var(--rule)] p-4">
-              <p className="text-xs font-semibold uppercase text-[var(--muted)]">Start with an engineering series</p>
+              <p className="text-xs font-semibold uppercase text-[var(--muted)]">Historical engineering archive</p>
               <Link href={openClaw.href} className="accent-link mt-2 inline-block font-semibold">How do you tell whether a background task really stopped?</Link>
-              <p className="mt-2 text-sm leading-6 text-[var(--muted)]">Start with the OpenClaw series guide, then follow the notes on cancellation, startup checks, and what remains unfinished.</p>
+              <p className="mt-2 text-sm leading-6 text-[var(--muted)]">Earlier notes on cancellation, startup checks, and service recovery. This is separate from the new local coding tutorial.</p>
             </article> : null}
           </div> : null}
+          <article className="mt-7 border border-[var(--rule)] p-5">
+            <p className="text-xs font-semibold uppercase text-[var(--muted)]">Featured tutorial / Part One</p>
+            <Link href="/lab/evolutionary-coding-part-1/" className="accent-link mt-2 inline-block text-xl font-semibold">Part 1: Can a local model fix its own code? →</Link>
+            <p className="mt-2 text-sm leading-6 text-[var(--muted)]">Follow one tested revision from the Evolutionary Coding Lab, from a failing test to the fixed code.</p>
+          </article>
           <DraftArticleLink />
           <section id="current-publications" data-publication-era="current" className="mt-10">
             <div className="flex flex-wrap items-baseline justify-between gap-3 border-t-2 border-[var(--ink)] pt-5">

@@ -3,7 +3,7 @@ import SiteLink from "../../components/SiteLink";
 import BiCResearch from "../../components/BiCResearch";
 import EarthScienceResearch from "../../components/EarthScienceResearch";
 import AutoAgentResearch from "../../components/AutoAgentResearch";
-import OpenClawResearch from "../../components/OpenClawResearch";
+import EvolutionaryCodingLesson from "../../lab/evolutionary-coding-part-1/page";
 import ToolCallingResearch from "../../components/ToolCallingResearch";
 import ArchivedProjectResearch from "../../components/ArchivedProjectResearch";
 import { notFound } from "next/navigation";
@@ -25,6 +25,11 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: ProjectCaseStudyPageProps): Metadata {
   const project = getProjectById(params.id);
 
+  if (project?.id === "openclaw-evolutionary-lab") return {
+    title: "Can a Local Model Fix Its Own Code? | Luke Payne",
+    description: "Part One of Evolutionary Coding on Local Hardware, with a verified Python repair and its test results.",
+    alternates: { canonical: "/lab/evolutionary-coding-part-1/" },
+  };
   return {
     title: project ? `${project.title} Case Study | Luke Payne` : "Project Case Study | Luke Payne",
     description: project?.description,
@@ -45,7 +50,7 @@ export default function ProjectCaseStudyPage({ params }: ProjectCaseStudyPagePro
   if (project.id === "bic") return <BiCResearch />;
   if (project.id === "nasa-cmr-agent") return <EarthScienceResearch />;
   if (project.id === "autoagent") return <AutoAgentResearch />;
-  if (project.id === "openclaw-evolutionary-lab") return <OpenClawResearch />;
+  if (project.id === "openclaw-evolutionary-lab") return <EvolutionaryCodingLesson />;
 
   if (["autopycode", "document-qa-chatbot", "smart-image-insights", "fuguely"].includes(project.id)) return <ArchivedProjectResearch project={project} />;
 

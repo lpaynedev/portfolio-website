@@ -43,6 +43,12 @@ export function StudioIntro() {
 }
 const homeProof = [
   {
+    label: "Featured tutorial / Part One",
+    title: "Can a local model fix its own code?",
+    description: "Follow a real test-guided Python repair. See the original error, the code change, and the checks that passed.",
+    href: "/lab/evolutionary-coding-part-1/",
+  },
+  {
     label: "Tool use and evaluation",
     title: "LLM Tool Calling Lab",
     description: "A local assistant that runs specialized ML tools and shows the results. I tested tool execution and answer accuracy separately, so a successful run could not hide a wrong answer.",
@@ -73,7 +79,7 @@ export function HomeSelectedWork() {
             <h3>{title}</h3>
             <p>{description}</p>
             <div className="project-actions mt-auto pt-4">
-              <SiteLink className="text-link" href={href} aria-label={`Read the ${title} case study`}>Read the case study ↗</SiteLink>
+              <SiteLink className="text-link" href={href} aria-label={href.startsWith("/lab/") ? "Read Part One of the Evolutionary Coding Lab" : `Read the ${title} case study`}>{href.startsWith("/lab/") ? "Read Part One ↗" : "Read the case study ↗"}</SiteLink>
             </div>
           </article>
         ))}
@@ -108,12 +114,21 @@ export function ExperimentalWork() {
         <nav className="work-index" aria-label="Featured projects"><SiteLink href="#openclaw"><span>01</span>OpenClaw Evolutionary Lab</SiteLink><SiteLink href="#bic"><span>02</span>Brain in Computer</SiteLink><SiteLink href="#llm-lab"><span>03</span>LLM Tool Calling Lab</SiteLink></nav>
 
         <article className="flagship" id="openclaw" aria-labelledby="openclaw-title">
-          <div className="flagship-head"><span className="eyebrow">01 / OpenClaw Evolutionary Coding Lab</span><span className="status-label">Active engineering / historical offline candidate</span></div>
+          <div className="flagship-head"><span className="eyebrow">01 / OpenClaw Evolutionary Coding Lab</span><span className="status-label">Verified local repair</span></div>
           <div className="flagship-grid">
-            <div><h3 id="openclaw-title">What happens when<br />a coding agent<br />gets interrupted?</h3><p className="lead">The interesting part starts when a task fails, a caller disappears, or a process survives its deadline.</p><p className="story">OpenClaw is my experiment in bounded coding work: explicit permissions, changes in an isolated project copy, and a result a person can inspect. Planning, task scheduling, durable records and execution components exist. Connecting them into a complete coding workflow is still the hard part.</p><div className="focus-note"><strong>My focus</strong>I’m directing the system boundaries and acceptance criteria: which actions a task may perform, what survives a restart, and what evidence is needed before a run counts as complete. Development and implementation are AI-assisted.</div><div className="project-actions"><SiteLink href="/projects/openclaw-evolutionary-lab/">Read the project &amp; eight-part series ↗</SiteLink><SiteLink href="/lab/openclaw-cancellation-and-recovery/">Follow the interruption story ↗</SiteLink></div></div>
-            <figure className="artifact"><div className="artifact-top"><span>ACTUAL VALIDATION RECORD</span><span>HISTORICAL SOURCE-v10 / SEP 22</span></div><div className="receipt-number">1,612</div><div className="receipt-title">offline tests recorded for the extracted candidate</div><pre className="receipt-code">{"{\n  \"profile\": \"offline\",\n  \"testsRun\": 1612,\n  \"passed\": true,\n  \"failures\": [],\n  \"errors\": [],\n  \"nativeQualificationClaim\": \"NONE\"\n}"}</pre><div className="receipt-bound">1 expected historical failure · 17 host checks excluded</div><figcaption>Exact field excerpt from the source-v10 validation receipt. The offline wheel demo enrolled one synthetic registry candidate, with execution and other capabilities disabled. These are saved historical results, not a live rerun.</figcaption></figure>
+            <div>
+              <h3 id="openclaw-title">Can a local model fix its own code?</h3>
+              <p className="lead">A Python word counter had one failing test. Qwen ran on my PC and proposed a better version.</p>
+              <p className="story">The lab checked the revision against the same tests and sent the tested function right back to my normal OpenClaw Companion chat.</p>
+              <div className="project-actions"><SiteLink href="/projects/openclaw-evolutionary-lab/">Read Part One ↗</SiteLink></div>
+            </div>
+            <figure className="artifact">
+              <div className="artifact-top"><span>VERIFIED COMPANION RUN</span><span>QWEN 27B / RTX 5080</span></div>
+              <div className="receipt-number">6/7 → 7/7</div>
+              <div className="receipt-title">visible tests before and after the revision</div>
+              <figcaption>All eight separate tests passed before and after. This is evidence of one test-guided repair, not recursive self-improvement.</figcaption>
+            </figure>
           </div>
-          <div className="feature-bottom"><div><h4>What the evidence establishes</h4><p>A reproducible historical source archive and installed offline package, plus focused evidence for deadlines, stopping work and preserving outcomes. The public series explains the findings; it does not independently reproduce the local engine results.</p><div className="loop" aria-label="Intended workflow"><span>Scope a task</span><i aria-hidden="true">→</i><span>Work in a copy</span><i aria-hidden="true">→</i><span>Review a patch</span></div></div><div className="boundary"><h4>Still unfinished</h4><p>Observer and service acceptance, native startup, durable request integration, and the complete success/failure/cancellation/restart demonstration. The current convergence policy has population one; multi-population evolutionary search is not established.</p></div></div>
         </article>
 
         <article className="flagship bic-head" id="bic" aria-labelledby="bic-title">
@@ -141,7 +156,7 @@ export function SupportingWork({ exclude = [] }: { exclude?: string[] } = {}) {
       { title: "Earth Science Metadata Agent", status: "Independent prototype / public NASA APIs", description: "Turns plain-language questions into public metadata searches. Not an official NASA product or an operational service.", href: "/projects/nasa-cmr-agent/" },
       { title: "AutoAgent", status: "Experimental local application", description: "Local code critiques, structured findings, SQLite feedback and retrieval of earlier examples. Model and retrieval errors remain visible.", href: "/projects/autoagent/" },
       { title: "Brain in Computer (BiC)", status: "Research prototype", description: "Controlled experiments with a small neural learner, verified curricula and explicit learning and retention limits.", href: "/projects/bic/" },
-      { title: "OpenClaw Evolutionary Coding Lab", status: "Active engineering / incomplete integration", description: "Bounded coding work, interruption recovery and inspectable outcomes. A complete integrated coding workflow remains unfinished.", href: "/projects/openclaw-evolutionary-lab/" },
+      { title: "OpenClaw Evolutionary Coding Lab", status: "Verified local repair", description: "A local model revises Python from test feedback, and the lab returns the tested result in Companion.", href: "/projects/openclaw-evolutionary-lab/" },
     ].filter(project => !exclude.includes(project.href)).map(project => <article className="support-row" key={project.title}><div><h3>{project.title}</h3><span className="small-status">{project.status}</span></div><p>{project.description}</p><SiteLink href={project.href} aria-label={'Read case study: ' + project.title}>Read case study ↗</SiteLink></article>)}
   </section>;
 }

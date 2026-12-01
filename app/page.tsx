@@ -10,7 +10,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   const writing = getHomepageLabPublications(2).filter(
-    (post) => post.slug !== "llm-tool-calling-lab-first-release",
+    (post) => post.slug !== "llm-tool-calling-lab-first-release" && !post.slug.startsWith("openclaw-"),
   );
 
   return (
@@ -19,9 +19,10 @@ export default function Home() {
       <main id="main-content" className="portfolio-content container">
         <StudioIntro />
         <HomeSelectedWork />
-        <SupportingWork exclude={["/projects/nasa-cmr-agent/", "/projects/autoagent/"]} />
+        <SupportingWork exclude={["/projects/nasa-cmr-agent/", "/projects/autoagent/", "/projects/openclaw-evolutionary-lab/"]} />
         <section className="writing-preview" aria-labelledby="writing-title">
           <h2 id="writing-title">Notes from the work.</h2>
+          <SiteLink href="/lab/evolutionary-coding-part-1/">Part One: Can a local model fix its own code? →</SiteLink>
           <DraftArticleLink />
           {writing.map((post) => (
             <SiteLink key={post.slug} href={`/lab/${post.slug}/`}>{post.title} →</SiteLink>

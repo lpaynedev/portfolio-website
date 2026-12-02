@@ -50,6 +50,11 @@ export default function WritingIndex() {
             <Link href="/lab/evolutionary-coding-part-1/" className="accent-link mt-2 inline-block text-xl font-semibold">Part 1: Can a local model fix its own code? →</Link>
             <p className="mt-2 text-sm leading-6 text-[var(--muted)]">Follow one tested revision from the Evolutionary Coding Lab, from a failing test to the fixed code.</p>
           </article>
+          <article className="mt-4 border border-[var(--rule)] p-5">
+            <p className="text-xs font-semibold uppercase text-[var(--muted)]">Tutorial series / Part Two</p>
+            <Link href="/lab/evolutionary-coding-part-2/" className="accent-link mt-2 inline-block text-xl font-semibold">Part 2: One prompt, one tested local app →</Link>
+            <p className="mt-2 text-sm leading-6 text-[var(--muted)]">Follow a repeatable chatbot build from a local model, and see why passing tests do not yet prove evolutionary search beats a direct generation.</p>
+          </article>
           <DraftArticleLink />
           <section id="current-publications" data-publication-era="current" className="mt-10">
             <div className="flex flex-wrap items-baseline justify-between gap-3 border-t-2 border-[var(--ink)] pt-5">

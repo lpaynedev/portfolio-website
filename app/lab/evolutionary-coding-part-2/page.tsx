@@ -83,7 +83,7 @@ export default function EvolutionaryCodingPartTwo() {
             <p>I also opened the packaged chatbot with real local Qwen. It answered a simple question about a fact I had just provided in about 12 seconds. That verifies one live exchange, not long-session dialogue quality, live recall after restart, or learning over time. Idle preparation supplies context; it does not train the model.</p>
           </ArticleSection>
           <ArticleSection id="next" label="04 / Next experiment" title="Does feedback make the search better?">
-            <p>Next I’ll compare candidate revision with an equally funded baseline: four independent proposals from the same local model. Both arms will get the same task, public tests and generation budget. Both will select with public scores before a separate evaluator opens the held-out tests.</p>
+            <p>Next I’ll compare candidate revision against four independent proposals, using the same generation budget from the same local model. Both arms will get the same task, public tests and generation budget. Both will select with public scores before a separate evaluator opens the held-out tests.</p>
             <p>That comparison is planned, not a result. For now, the claim is narrower: one prompt can trigger a checked local build from a supported template.</p>
           </ArticleSection>
         </div>

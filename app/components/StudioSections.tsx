@@ -10,7 +10,7 @@ export function StudioIntro() {
           <div className="eyebrow">Software Engineer | Local AI Systems</div>
           <h1 id="hero-title">I&apos;m Luke.</h1>
           <p className="intro"><strong>I build and test AI tools that run on your own hardware.</strong> I connect models to existing software, automate repetitive steps, and measure where the results hold up.</p>
-          <p className="intro mt-4">At ADNET, I built and tested Python backend services and APIs supporting NASA Goddard Space Flight Center. <SiteLink href="/resume/" className="accent-link">See my résumé</SiteLink></p>
+          <p className="intro mt-4">At ADNET, I built and tested Python backend services and APIs. <SiteLink href="/resume/" className="accent-link">See my résumé</SiteLink></p>
           <div className="actions"><SiteLink className="button" href="#work">See what I’ve built</SiteLink><SiteLink className="text-link" href="/contact/">Get in touch</SiteLink></div>
           <div className="portrait-row"><Image src="/images/headshot2026.webp" alt="Luke Payne" width={43} height={43}/><div><span>Python · TypeScript · Local model evaluation</span><span>Remote, Virginia</span></div></div>
         </div>
@@ -57,7 +57,7 @@ const homeProof = [
   {
     label: "APIs and data integration",
     title: "Earth Science Metadata Agent",
-    description: "A plain-language interface to NASA’s public metadata API. It shows which search ran and separates collection matches from individual data records the catalog returned.",
+    description: "A plain-language interface to a public Earth science catalog. It shows which search ran and separates collection matches from individual data records the catalog returned.",
     href: "/projects/nasa-cmr-agent/",
   },
   {

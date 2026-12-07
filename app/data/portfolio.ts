@@ -1,6 +1,6 @@
 export const profile = {
   name: "Luke Payne",
-  role: "Software Engineer | Python, TypeScript and Applied AI",
+  role: "Software Engineer | Applied AI & LLM Evaluation",
   location: "Remote, Virginia",
   email: "lukecello@gmail.com",
   phone: "(540) 322-6547",
@@ -480,13 +480,10 @@ export const capabilities = [
   },
 ];
 
-export const resumeSummary =
-  "Software engineer building Python APIs and TypeScript/Node.js applications, with C++ systems and ML data-pipeline experience. Applied AI work includes retrieval, structured LLM tool use and automated evaluation.";
-
 export const resumeSkillGroups = [
-  { title: "Languages and backend", body: "Python / TypeScript / C++ / SQL / Node.js / FastAPI / REST APIs" },
-  { title: "AI applications", body: "LangChain / LangGraph / Ollama / retrieval and RAG / Chroma / tool calling" },
-  { title: "Engineering", body: "Docker / Git / pytest / Playwright / CI/CD / data pipelines / authentication" },
+  { title: "Applied AI", body: "LLM tool calling / Retrieval-augmented generation (RAG) / LangGraph / LangChain / Chroma / Ollama" },
+  { title: "Evaluation", body: "Held-out test sets / Matched baselines / Failure analysis / pytest" },
+  { title: "Engineering", body: "Python / FastAPI / TypeScript / Node.js / SQL / C++ / REST APIs / Docker / Git / CI/CD" },
 ];
 
 export const experience = [
@@ -500,25 +497,19 @@ export const experience = [
     dates: "Nov 2023 - Nov 2024",
     title: "Verint",
     detail: "Software Engineer",
-    bullets: [
-      "Developed customer-facing B2B SaaS features in TypeScript and Node.js; investigated defects and implemented product enhancements.",
-      "Worked with product and engineering teammates through code review, testing and continuous delivery.",
-    ],
+    bullets: ["Developed customer-facing B2B SaaS features in TypeScript and Node.js. Investigated defects and delivered fixes through code review and testing."],
   },
   {
     dates: "Jun 2021 - May 2022",
     title: "Naval Surface Warfare Center Dahlgren",
     detail: "Computer Scientist",
-    bullets: ["Built Python data-labeling and processing pipelines supporting TensorFlow and YOLOv5 model training with engineering and research teams."],
+    bullets: ["Built Python data-labeling and processing pipelines supporting TensorFlow and YOLOv5 model training."],
   },
   {
     dates: "May 2018 - Jun 2021",
     title: "Northrop Grumman and Peraton",
     detail: "Software Engineer",
-    bullets: [
-      "Developed Python ETL tools for a research project. On a separate project, maintained C++ simulation software, investigated defects and performed integration testing.",
-      "Continued employment through the transfer of the Northrop Grumman business to Peraton; supported builds, version control and user training.",
-    ],
+    bullets: ["Developed Python ETL tools for a research project. Maintained C++ simulation software and performed integration testing on a separate project."],
   },
 ];
 
@@ -526,12 +517,15 @@ export const resumeProjects = [
   {
     title: "LLM Tool Calling Lab",
     href: "/projects/llm-tool-calling-lab/",
-    bullets: ["Built an experimental local chatbot to explore how an LLM can use specialized ML models as tools. It answers questions about numerical data, compares methods and shows recorded results, with limits on model runs and tool calls."],
+    bullets: [
+      "Built a local assistant that runs validated machine learning tools, shows the results behind its answers, and enforces execution budgets across follow-up turns.",
+      "Published a matched evaluation across 96 held-out conversations. Structured planning did not beat the simpler baseline; documented failure modes and released the evaluation artifacts.",
+    ],
   },
   {
     title: "Earth Science Metadata Agent",
     href: "/projects/nasa-cmr-agent/",
-    bullets: ["Built an independent prototype for finding Earth science datasets from plain-language questions. It searches NASA’s public metadata API, retrieves related context with Chroma and summarizes returned records using FastAPI and LangGraph."],
+    bullets: ["Built a natural-language dataset search API that queries a public metadata catalog, retrieves related context from Chroma, and summarizes returned records."],
   },
 ];
 

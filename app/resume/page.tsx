@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PrintResume from "../components/PrintResume";
 
-export const metadata: Metadata = { title: "Resume | Luke Payne", alternates: { canonical: "/resume/" } };
+export const metadata: Metadata = { title: "Resume | Luke Payne, Applied AI & LLM Evaluation", alternates: { canonical: "/resume/" } };
 
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
-import { additionalExperience, education, experience, profile, resumeProjects, resumeSkillGroups, resumeSummary } from "../data/portfolio";
+import { education, experience, profile, resumeProjects, resumeSkillGroups } from "../data/portfolio";
 
 export default function Resume() {
   return (
@@ -39,21 +39,16 @@ export default function Resume() {
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-[150px_1fr] md:gap-8">
-            <div className="text-xs font-semibold uppercase text-[var(--faint)]">00 / Summary</div>
-            <p className="max-w-4xl text-base leading-8 text-[var(--muted)]">{resumeSummary}</p>
-          </div>
-
-          <div className="mt-14 grid gap-6 md:grid-cols-[150px_1fr] md:gap-8">
             <div className="text-xs font-semibold uppercase text-[var(--faint)]">01 / Technical Skills</div>
             <div className="grid border border-[var(--ink)] md:grid-cols-2">
               {resumeSkillGroups.map((skill, index) => (
                 <div
                   key={skill.title}
                   className={`p-5 ${
-                    index % 2 === 0 ? "md:border-r" : ""
-                  } ${index < resumeSkillGroups.length - 1 ? "border-b" : ""} ${
-                    index >= resumeSkillGroups.length - 2 ? "md:border-b-0" : ""
-                  } border-[var(--rule)]`}
+                    index === resumeSkillGroups.length - 1
+                      ? "md:col-span-2"
+                      : "border-b"
+                  } ${index === 0 ? "md:border-r" : ""} border-[var(--rule)]`}
                 >
                   <h2 className="mb-3 text-sm font-bold">{skill.title}</h2>
                   <p className="text-xs leading-6 text-[var(--muted)]">{skill.body}</p>
@@ -63,7 +58,28 @@ export default function Resume() {
           </div>
 
           <div className="mt-14 grid gap-6 md:grid-cols-[150px_1fr] md:gap-8">
-            <div className="text-xs font-semibold uppercase text-[var(--faint)]">02 / Experience</div>
+            <div className="text-xs font-semibold uppercase text-[var(--faint)]">02 / Selected Applied AI Work</div>
+            <div className="border-b-2 border-[var(--ink)]">
+              {resumeProjects.map((project, index) => (
+                <article
+                  key={project.title}
+                  className={`border-t ${
+                    index === 0 ? "border-[var(--ink)] border-t-2" : "border-[var(--rule)]"
+                  } py-6`}
+                >
+                  <h2 className="text-lg font-bold"><Link href={project.href} className="accent-link">{project.title} -&gt;</Link></h2>
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-[var(--muted)]">
+                    {project.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-14 grid gap-6 md:grid-cols-[150px_1fr] md:gap-8">
+            <div className="text-xs font-semibold uppercase text-[var(--faint)]">03 / Professional Experience</div>
             <div className="border-b-2 border-[var(--ink)]">
               {experience.map((job, index) => (
                 <article
@@ -88,30 +104,8 @@ export default function Resume() {
           </div>
 
           <div className="mt-14 grid gap-6 md:grid-cols-[150px_1fr] md:gap-8">
-            <div className="text-xs font-semibold uppercase text-[var(--faint)]">03 / Selected Projects</div>
-            <div className="border-b-2 border-[var(--ink)]">
-              {resumeProjects.map((project, index) => (
-                <article
-                  key={project.title}
-                  className={`border-t ${
-                    index === 0 ? "border-[var(--ink)] border-t-2" : "border-[var(--rule)]"
-                  } py-6`}
-                >
-                  <h2 className="text-lg font-bold"><Link href={project.href} className="accent-link">{project.title} -&gt;</Link></h2>
-                  <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-[var(--muted)]">
-                    {project.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-14 grid gap-6 md:grid-cols-[150px_1fr] md:gap-8">
-            <div className="text-xs font-semibold uppercase text-[var(--faint)]">04 / Additional experience and education</div>
+            <div className="text-xs font-semibold uppercase text-[var(--faint)]">04 / Education</div>
             <div>
-              <ul className="mb-6 space-y-2 text-sm leading-7 text-[var(--muted)]">{additionalExperience.map(item => <li key={item}>{item}</li>)}</ul>
               {education.map((item, index) => (
                 <div
                   key={item.degree}

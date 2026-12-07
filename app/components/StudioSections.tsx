@@ -7,12 +7,12 @@ export function StudioIntro() {
     return <>
       <section className="hero" aria-labelledby="hero-title">
         <div>
-          <div className="eyebrow">Software Engineer | Local AI Systems</div>
+          <div className="eyebrow">Software Engineer | Applied AI &amp; LLM Evaluation</div>
           <h1 id="hero-title">I&apos;m Luke.</h1>
           <p className="intro"><strong>I build and test AI tools that run on your own hardware.</strong> I connect models to existing software, automate repetitive steps, and measure where the results hold up.</p>
           <p className="intro mt-4">At ADNET, I built and tested Python backend services and APIs. <SiteLink href="/resume/" className="accent-link">See my résumé</SiteLink></p>
           <div className="actions"><SiteLink className="button" href="#work">See what I’ve built</SiteLink><SiteLink className="text-link" href="/contact/">Get in touch</SiteLink></div>
-          <div className="portrait-row"><Image src="/images/headshot2026.webp" alt="Luke Payne" width={43} height={43}/><div><span>Python · TypeScript · Local model evaluation</span><span>Remote, Virginia</span></div></div>
+          <div className="portrait-row"><Image src="/images/headshot2026.webp" alt="Luke Payne" width={43} height={43}/><div><span>Python · TypeScript · LLM evaluation</span><span>Remote, Virginia</span></div></div>
         </div>
         <figure className="hero-proof">
           <div className="hero-proof-frame">

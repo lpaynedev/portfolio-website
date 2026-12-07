@@ -8,10 +8,10 @@ const portfolioSocialImage = "/images/headshot2026.webp";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lukepayne.web.app"),
-  title: "Luke Payne | Software Engineer & Local AI Systems",
+  title: "Luke Payne | Software Engineer | Applied AI & LLM Evaluation",
   description: portfolioDescription,
   openGraph: {
-    title: "Luke Payne | Software Engineer & Local AI Systems",
+    title: "Luke Payne | Software Engineer | Applied AI & LLM Evaluation",
     description: portfolioDescription,
     type: "website",
     siteName: "Luke Payne Portfolio",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Luke Payne | Software Engineer & Local AI Systems",
+    title: "Luke Payne | Software Engineer | Applied AI & LLM Evaluation",
     description: portfolioDescription,
     images: [portfolioSocialImage],
   },

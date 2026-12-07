@@ -4,14 +4,14 @@ import Footer from '../components/Footer';
 import SiteLink from '../components/SiteLink';
 
 export const metadata: Metadata = {
-  title: 'About Luke Payne | Software Engineer & Local AI Systems',
+  title: 'About Luke Payne | Software Engineer | Applied AI & LLM Evaluation',
   description: 'Python APIs, TypeScript applications and independent research in local AI by Luke Payne.',
   alternates: { canonical: '/about/' },
 };
 
 export default function About() {
   return <div className="portfolio-shell"><Navigation /><main id="main-content" className="portfolio-content container py-12">
-    <p className="eyebrow">Luke Payne / Software Engineer / Local AI Systems</p>
+    <p className="eyebrow">Luke Payne / Software Engineer / Applied AI &amp; LLM Evaluation</p>
     <h1 className="text-5xl mt-6 max-w-3xl">Software engineering and local AI.</h1>
     <div className="max-w-3xl mt-8 space-y-6 text-lg leading-8 text-[var(--muted)]">
       <p>I build Python APIs and TypeScript applications. My professional background includes SaaS features, scientific software, data pipelines and C++ simulation.</p>

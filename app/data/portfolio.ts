@@ -535,7 +535,7 @@ export const additionalExperience = [
 ];
 
 export const education = [
-  { degree: "B.S. Computer Science; B.A. Music", school: "University of Mary Washington", location: "Fredericksburg, VA", dates: "2018" },
+  { degree: "B.S., double major in Computer Science and Music", school: "University of Mary Washington", location: "Fredericksburg, VA", dates: "2018" },
 ];
 
 export const ideas = [

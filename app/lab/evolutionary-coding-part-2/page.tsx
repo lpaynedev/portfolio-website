@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { profileMetadata } from "../../profileMetadata";
 import Link from "next/link";
 import ArticleChrome, { ArticleSection } from "../../components/ArticleChrome";
 import Navigation from "../../components/Navigation";
@@ -6,11 +6,11 @@ import Footer from "../../components/Footer";
 
 const title = "One prompt, one tested local app";
 const description = "How the Evolutionary Coding Lab went from an unsupported request to a repeatable local chatbot build, and what that does not prove.";
-export const metadata: Metadata = {
-  title: title + " | Luke Payne",
+export const metadata = profileMetadata(
+  title + " | Luke Payne",
   description,
-  alternates: { canonical: "/lab/evolutionary-coding-part-2/" },
-};
+  "/lab/evolutionary-coding-part-2/",
+);
 
 const lanes = [
   {

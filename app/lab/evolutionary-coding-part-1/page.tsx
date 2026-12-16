@@ -1,9 +1,13 @@
-import type { Metadata } from 'next';
+import { profileMetadata } from '../../profileMetadata';
 import ArticleChrome, { ArticleSection } from '../../components/ArticleChrome';
 import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
 
-export const metadata: Metadata = { title: 'Can a Local Model Fix Its Own Code? | Luke Payne' };
+export const metadata = profileMetadata(
+  'Can a Local Model Fix Its Own Code? | Luke Payne',
+  'Replay a Python word-counter repair on a Unicode edge case. One more practice check passed and both versions passed the same eight held-out checks.',
+  '/lab/evolutionary-coding-part-1/',
+);
 
 const prompt = 'Run the lab’s deliberately failing Python word-counter repair demo. Show me the before-and-after test scores and the winning Python code right here in chat.';
 const diff = '- low = ch.lower()\n- if ("a" <= low <= "z"):\n-     current = current + low\n+ if ("A" <= ch <= "Z") or ("a" <= ch <= "z"):\n+     current = current + ch.lower()';

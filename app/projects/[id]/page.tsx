@@ -4,7 +4,7 @@ import SiteLink from "../../components/SiteLink";
 import BiCResearch from "../../components/BiCResearch";
 import EarthScienceResearch from "../../components/EarthScienceResearch";
 import AutoAgentResearch from "../../components/AutoAgentResearch";
-import EvolutionaryCodingLesson from "../../lab/evolutionary-coding-part-1/page";
+import EvolutionaryCodingLesson, { metadata as evolutionaryCodingMetadata } from "../../lab/evolutionary-coding-part-1/page";
 import ToolCallingResearch from "../../components/ToolCallingResearch";
 import ArchivedProjectResearch from "../../components/ArchivedProjectResearch";
 import { notFound } from "next/navigation";
@@ -26,11 +26,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: ProjectCaseStudyPageProps): Metadata {
   const project = getProjectById(params.id);
 
-  if (project?.id === "openclaw-evolutionary-lab") return {
-    title: "Can a Local Model Fix Its Own Code? | Luke Payne",
-    description: "Part One of Evolutionary Coding on Local Hardware, with a verified Python repair and its test results.",
-    alternates: { canonical: "/lab/evolutionary-coding-part-1/" },
-  };
+  if (project?.id === "openclaw-evolutionary-lab") return evolutionaryCodingMetadata;
   return project
     ? profileMetadata(project.title + " | Luke Payne", project.description, "/projects/" + project.id + "/")
     : { title: "Project Case Study | Luke Payne" };

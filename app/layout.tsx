@@ -1,33 +1,19 @@
 import "./globals.css";
 import "./studio.css";
+import "./engineering.css";
 import type { Metadata } from "next";
 
-const portfolioDescription =
-  "Python and TypeScript software, independent research in local AI systems, and published evaluations of model tool use.";
-const portfolioSocialImage = "/images/headshot2026.webp";
+const title = "Luke Payne | Backend Software Engineer | Python & TypeScript";
+const description = "Virginia-based software engineer building Python APIs and TypeScript products. Explore my work at ADNET and Verint, independent projects and LLM evaluations.";
+const image = "/images/headshot2026.webp";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lukepayne.web.app"),
-  title: "Luke Payne | Software Engineer | Applied AI & LLM Evaluation",
-  description: portfolioDescription,
-  openGraph: {
-    title: "Luke Payne | Software Engineer | Applied AI & LLM Evaluation",
-    description: portfolioDescription,
-    type: "website",
-    siteName: "Luke Payne Portfolio",
-    images: [
-      {
-        url: portfolioSocialImage,
-        alt: "Luke Payne, AI and full-stack software engineer",
-      },
-    ],
+  title, description,
+  openGraph: { title, description, type: "website", siteName: "Luke Payne",
+    images: [{ url: image, alt: "Luke Payne, backend software engineer" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Luke Payne | Software Engineer | Applied AI & LLM Evaluation",
-    description: portfolioDescription,
-    images: [portfolioSocialImage],
-  },
+  twitter: { card: "summary", title, description, images: [image] },
 };
 
 export default function RootLayout({

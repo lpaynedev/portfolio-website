@@ -1,7 +1,7 @@
 export const profile = {
   name: "Luke Payne",
-  role: "Software Engineer | Applied AI & LLM Evaluation",
-  location: "Remote, Virginia",
+  role: "Backend Software Engineer",
+  location: "Virginia, US · Fully remote",
   email: "lukecello@gmail.com",
   phone: "(540) 322-6547",
   phoneHref: "tel:+15403226547",
@@ -18,13 +18,13 @@ export const navItems = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
   { href: "/lab", label: "Writing" },
-  { href: "/resume", label: "Resume" },
+  { href: "/resume", label: "Résumé" },
   { href: "/contact", label: "Contact" },
 ];
 
 export const overviewRows = [
   { label: "Role", value: profile.role },
-  { label: "Focus", value: "Agentic workflows / Local-first tools / Retrieval systems / Product APIs" },
+  { label: "Focus", value: "Python APIs / TypeScript applications / Applied AI and evaluation" },
   { label: "Quality", value: "Vitest / pytest / Playwright / Docker / Deployment checks" },
   { label: "Experience", value: "Full-stack products / AI systems / Simulation / Developer automation" },
 ];
@@ -109,7 +109,7 @@ export const projects: PortfolioProject[] = [
     "status": "Experimental v0.1.0",
     "githubUrl": "https://github.com/lpaynedev/llm-tool-calling-lab",
     "caseStudyUrl": "/projects/llm-tool-calling-lab",
-    "description": "An experimental local chatbot exploring how an LLM can use specialized ML models as tools. It answers questions about numerical data, compares methods and shows recorded results, with limits on model runs and tool calls.",
+    "description": "A local Python experiment comparing two prompts across 96 conversations on synthetic data. Review the code, frozen results and a failed follow-up.",
     "tags": [
       "Python",
       "scikit-learn",
@@ -215,12 +215,12 @@ export const projects: PortfolioProject[] = [
     "id": "nasa-cmr-agent",
     "featured": true,
     "category": "AI / Data Search",
-    "title": "Earth Science Metadata Agent",
+    "title": "Earth Science Dataset Search",
     "status": "Independent assessment prototype",
     "githubUrl": "https://github.com/lpaynedev/NASA_CMR_AGENT",
     "caseStudyUrl": "/projects/nasa-cmr-agent",
     "disclaimer": "Independent assessment prototype, not an official NASA product or an operational service. Searches metadata rather than analyzing Earth-observation data. Recommendations are heuristic, not scientifically validated rankings; live provider behavior and deployment readiness are not established by the test doubles.",
-    "description": "An independent prototype for finding Earth science datasets from plain-language questions. It searches NASA’s public metadata API, retrieves related context with Chroma and summarizes returned records using FastAPI and LangGraph.",
+    "description": "An independent FastAPI prototype that searches a public Earth science catalog. Inspect the Python client, collection cache and tests for upstream failures.",
     "tags": [
       "Python",
       "FastAPI",
@@ -340,17 +340,16 @@ export const projects: PortfolioProject[] = [
   },
   {
     "id": "fuguely",
-    "featured": false,
+    "featured": true,
     "category": "Full-Stack Product",
     "title": "Fuguely",
     "status": "Private-source product prototype",
     "caseStudyUrl": "/projects/fuguely",
-    "description": "Music lesson scheduling platform for private teachers and students, connecting studio onboarding, teacher availability, student bookings, messaging, billing workflows, and email confirmations.",
+    "description": "A music lesson scheduling prototype in TypeScript, Next.js and Firestore. See how a single cancellation can open one slot while preserving later lessons.",
     "tags": [
       "TypeScript",
-      "Scheduling",
-      "Stripe",
-      "Messaging"
+      "Next.js",
+      "Firestore"
     ],
     "highlights": [
       "Teacher onboarding, student rosters, and invitation flows.",
@@ -481,10 +480,16 @@ export const capabilities = [
 ];
 
 export const resumeSkillGroups = [
-  { title: "Applied AI", body: "LLM tool calling / Retrieval-augmented generation (RAG) / LangGraph / LangChain / Chroma / Ollama" },
-  { title: "Evaluation", body: "Held-out test sets / Matched baselines / Failure analysis / pytest" },
-  { title: "Engineering", body: "Python / FastAPI / TypeScript / Node.js / SQL / C++ / REST APIs / Docker / Git / CI/CD" },
+  { title: "Backend", body: "Python, FastAPI, TypeScript, Node.js, SQL, C++, REST APIs, ETL" },
+  { title: "Web and data", body: "React, Next.js, Firebase Authentication, Firestore, Redis" },
+  { title: "Testing and delivery", body: "pytest, Playwright, Docker Compose, Git, CI/CD" },
+  { title: "Applied AI", body: "LLM evaluation, tool calling, retrieval, LangGraph, Chroma, Ollama" },
 ];
+
+export const resumeDownloads = {
+  backend: "/Luke-Payne-Backend-Engineer.pdf",
+  ai: "/Luke-Payne-Applied-AI-Engineer.pdf",
+};
 
 export const experience = [
   {
@@ -497,7 +502,7 @@ export const experience = [
     dates: "Nov 2023 - Nov 2024",
     title: "Verint",
     detail: "Software Engineer",
-    bullets: ["Developed customer-facing B2B SaaS features in TypeScript and Node.js. Investigated defects and delivered fixes through code review and testing."],
+    bullets: ["Shipped customer-facing features for a B2B SaaS product in TypeScript and Node.js. Modernized legacy code and fixed bugs to improve maintainability."],
   },
   {
     dates: "Jun 2021 - May 2022",
@@ -515,23 +520,20 @@ export const experience = [
 
 export const resumeProjects = [
   {
-    title: "LLM Tool Calling Lab",
-    href: "/projects/llm-tool-calling-lab/",
-    bullets: [
-      "Built a local assistant that runs validated machine learning tools, shows the results behind its answers, and enforces execution budgets across follow-up turns.",
-      "Published a matched evaluation across 96 held-out conversations. Structured planning did not beat the simpler baseline; documented failure modes and released the evaluation artifacts.",
-    ],
+    title: "Earth Science Dataset Search",
+    href: "/projects/nasa-cmr-agent/",
+    detail: "Built a FastAPI prototype to search public metadata. Added caching, retries and a circuit breaker, then tested how the client handles failed requests.",
   },
   {
-    title: "Earth Science Metadata Agent",
-    href: "/projects/nasa-cmr-agent/",
-    bullets: ["Built a natural-language dataset search API that queries a public metadata catalog, retrieves related context from Chroma, and summarizes returned records."],
+    title: "Fuguely",
+    href: "/projects/fuguely/",
+    detail: "Built a lesson scheduling prototype in TypeScript and Next.js. One cancellation can open a slot for a one-time booking while preserving the remaining weekly lessons.",
   },
-];
-
-export const additionalExperience = [
-  "Freelance AI Software Development",
-  "Computer science tutoring in Python, algorithms, object-oriented programming and debugging.",
+  {
+    title: "LLM Tool Calling Lab",
+    href: "/projects/llm-tool-calling-lab/",
+    detail: "Compared two prompts on 24 held-out synthetic datasets. After structural checks and unblinded AI review, the baseline passed 33 of 48 conversations and the planning prompt passed 31 of 48.",
+  },
 ];
 
 export const education = [

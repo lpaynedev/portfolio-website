@@ -1,0 +1,206 @@
+/* Recruiter pages share the typography, paper and ink of the existing articles. */
+.site-nav-links { font-size: .94rem; }
+.site-header { padding-block: 15px; }
+.site-header .wordmark { letter-spacing: -.045em; }
+.site-nav-links a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
+.site-footer { font-size: .9rem; line-height: 1.65; }
+.footer-links a:hover { text-decoration: underline; }
+.engineer-intro {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 6.3vw, 93px);
+  padding: clamp(42px, 5vw, 72px) 0;
+}
+.engineer-intro > *, .work-block > *, .case-grid > * { min-width: 0; }
+.engineer-id { display: flex; align-items: center; gap: 14px; line-height: 1.55; }
+.engineer-id img { width: 54px; height: 54px; object-fit: cover; object-position: 50% 30%; border-radius: 50%; }
+.engineer-id span, .engineer-id strong { display: block; }
+.engineer-id strong { font-size: 1.03rem; }
+.engineer-id span { color: var(--muted); font-size: .92rem; }
+.engineer-intro h1 {
+  font-size: clamp(3rem, 5.1vw, 4.5rem); line-height: 1.01;
+  letter-spacing: -.062em; font-weight: 600;
+  margin: 24px 0; text-wrap: balance; overflow-wrap: normal;
+}
+.engineer-intro h1 em { display: block; color: var(--blue); font: italic 1.09em/1.02 var(--serif); letter-spacing: -.056em; }
+.engineer-lead { font-size: clamp(1.06rem, 1.43vw, 1.22rem); line-height: 1.59; max-width: 55ch; color: #434943; }
+.engineer-lead strong { font-weight: 600; color: var(--ink); }
+.engineer-actions, .engineer-alt, .case-links, .sample-links, .career-contacts {
+  display: flex; align-items: center; gap: 6px 24px; flex-wrap: wrap;
+}
+.engineer-actions { margin-top: 25px; }
+.engineer-actions a, .engineer-alt a, .sample-links a, .work-heading a, .case-links a, .career-contacts a,
+.work-more, .engineering-prose a, .career-page h3 a, .selected-chronology h3 a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #284fc47a;
+  text-underline-offset: .24em;
+}
+.engineer-actions a, .engineer-alt a, .case-links a, .work-heading a, .sample-links a, .work-more {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px;
+  font-size: .94rem; font-weight: 600; line-height: 1.45;
+}
+.engineer-actions a.primary-download { padding: 14px 19px; background: var(--ink); color: var(--white); border-radius: 5px; text-decoration: none; }
+.engineer-actions a span { font: .83rem/1.5 var(--mono); }
+.engineer-actions a.primary-download:hover { background: var(--blue); }
+.engineer-alt { gap: 2px 12px; margin-top: 6px; color: var(--muted); }
+.engineer-alt a { font-size: .9rem; font-weight: 400; color: #3b463f; text-decoration-color: #5d655e91; }
+.engineer-sample {
+  padding: clamp(26px, 3.2vw, 48px); color: var(--white);
+  background-color: #2449b2; background-image: radial-gradient(#fff2 .8px, transparent 1px);
+  background-size: 18px 18px; border-radius: 7px;
+  box-shadow: 10px 12px 0 #dfe2d5;
+}
+.sample-heading { display: flex; justify-content: space-between; line-height: 1.5; gap: 7px; flex-wrap: wrap; }
+.sample-heading, .case-overline, .career-dates { font: .81rem/1.55 var(--mono); }
+.sample-heading, .case-overline { letter-spacing: .045em; text-transform: uppercase; }
+.engineer-sample h2 { max-width: 17ch; font: 500 clamp(2rem, 3.1vw, 2.9rem)/1.06 var(--serif); letter-spacing: -.035em; margin: 27px 0 14px; text-wrap: balance; }
+.engineer-sample p { font-size: 1.02rem; line-height: 1.55; max-width: 43ch; }
+.engineer-sample figure { margin-top: 22px; }
+.sample-trace { border-block: 1px solid #d8e2ff88; }
+.sample-trace div { display: grid; grid-template-columns: .5fr 1fr .5fr 2fr; gap: 8px; align-items: center; padding: 11px 0; font: 1rem/1.5 var(--mono); }
+.sample-trace div + div { border-top: 1px solid #d8e2ff70; }
+.sample-trace span:first-child { color: #dae3ff; font-size: .85rem; }
+.sample-trace strong { justify-self: end; }
+.sample-trace div + div strong { color: #ffdd9e; }
+.engineer-sample figcaption { color: #ebf0ff; font-size: .9rem; line-height: 1.45; margin-top: 13px; }
+.sample-links { margin-top: 14px; }
+.sample-links a { color: white; text-decoration-color: #d8e2ffb3; }
+.sample-links a:focus-visible { outline-color: #ffdd9e; }
+.work-block { border-top: 1.5px solid var(--ink); padding-bottom: clamp(42px, 5vw, 72px); }
+.work-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 21px 0; }
+.work-heading h2, .writing-preview h2, .career-page h2 {
+  font-weight: 500; font-size: clamp(1.7rem, 2.65vw, 2.18rem); letter-spacing: -.045em; line-height: 1.17;
+}
+.career-rows article, .selected-chronology li {
+  display: grid; grid-template-columns: minmax(163px, .85fr) minmax(218px, 1.35fr) 2.6fr;
+  gap: 28px; align-items: baseline; border-top: 1px solid var(--line); padding: 20px 0;
+}
+.career-dates { color: var(--blue); font-variant-numeric: tabular-nums; }
+.career-rows h3, .selected-chronology h3, .career-page h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.024em; line-height: 1.36; }
+.career-rows article div p, .selected-chronology li div p { color: var(--muted); margin-top: 4px; font-size: .92rem; }
+.career-rows article > p:last-child, .selected-chronology li > p, .case-grid article > p:not([class]), .career-page article > p, .career-page dd {
+  color: #424a44; line-height: 1.62; font-size: 1rem;
+}
+.case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.case-grid article { background: var(--white); padding: clamp(19px, 2vw, 30px); border: 1px solid var(--line); border-top: 4px solid var(--blue); display: flex; flex-direction: column; }
+.case-grid article:nth-child(2) { border-top-color: var(--orange); }
+.case-grid article:nth-child(3) { border-top-color: #40715c; }
+.case-overline, .case-tech { color: var(--muted); }
+.case-grid h3 { font-weight: 600; font-size: clamp(1.45rem, 2.08vw, 1.85rem); letter-spacing: -.04em; line-height: 1.14; margin: 16px 0 10px; text-wrap: balance; }
+.case-tech { font: .83rem/1.6 var(--mono); margin-bottom: 23px; }
+.case-grid h4 { font: 500 1.3rem/1.32 var(--serif); margin-bottom: 12px; }
+.case-grid .case-links { margin-top: auto; padding-top: 16px; gap: 0 18px; }
+.case-links a { font-size: .92rem; }
+.work-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.work-filters button { color: #343d38; border: 1px solid #bec2b9; background: transparent; padding: 9px 13px; min-height: 44px; border-radius: 4px; font-size: .92rem; }
+.work-filters button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.work-filters button:hover { border-color: var(--ink); }
+.work-note { line-height: 1.55; margin-bottom: 22px; color: var(--muted); }
+.work-more { margin-top: 12px; }
+.engineering-heading { padding: clamp(34px, 5.1vw, 68px) 0; max-width: 770px; }
+.engineering-heading h1, .career-header h1 { font-size: clamp(2.4rem, 4.4vw, 4rem); line-height: 1.08; font-weight: 600; text-wrap: balance; margin: 12px 0; }
+.engineering-heading p:not(.eyebrow) { color: #424a44; line-height: 1.68; font-size: 1.12rem; margin: 20px 0; }
+.engineering-prose { max-width: 720px; }
+.engineering-prose p:not(.eyebrow) { font-size: 1.18rem; }
+.writing-preview { border-color: var(--ink); }
+.writing-preview a { color: var(--blue); }
+.portfolio-content a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .24em; }
+.portfolio-content a.primary-download:hover { text-decoration: none; }
+.career-page { max-width: 940px; margin: auto; padding: 48px 0; }
+.career-header .career-role { font-size: 1.45rem; color: var(--blue); line-height: 1.3; }
+.career-contacts { margin-top: 16px; gap: 3px 20px; }
+.career-contacts a { display: inline-flex; align-items: center; font-size: .96rem; min-height: 36px; }
+.career-page .engineer-actions { margin-top: 14px; }
+.career-page section { margin-top: 38px; border-top: 2px solid var(--ink); }
+.career-page h2 { padding: 20px 0; font-size: 1.8rem; }
+.career-page section > article, .career-page dl > div { padding: 17px 0; border-top: 1px solid var(--line); }
+.career-page article header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 20px; justify-content: space-between; }
+.career-page article p { margin: 6px 0 0; max-width: 79ch; }
+.career-page article p.career-position { margin: 2px 0 0; color: var(--muted); font-size: .96rem; }
+.career-page dl > div { display: grid; grid-template-columns: 12rem 1fr; gap: 6px; }
+.career-page dt { font-weight: bold; line-height: 1.55; }
+.career-page .print-control { border: none; font: .9rem var(--sans); color: var(--blue); text-decoration: underline; text-underline-offset: 4px; text-transform: none; padding: 0; }
+.career-page .print-control:hover { background: transparent; color: var(--ink); }
+@media (max-width: 1050px) {
+  .engineer-intro { gap: 35px; grid-template-columns: 1.08fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; gap: 16px; }
+  .case-grid article { padding: 24px; }
+  .case-grid h3 { margin-top: 10px; }
+  .case-grid .case-links { padding-top: 12px; }
+  .case-tech { margin-bottom: 17px; }
+  .career-rows article, .selected-chronology li { gap: 20px; }
+}
+@media (max-width: 860px) {
+  .engineer-intro { grid-template-columns: 1fr; gap: 32px; padding: 38px 0 46px; }
+  .engineer-intro h1 { font-size: clamp(2.1rem, 9.3vw, 3.8rem); }
+  .engineer-sample { max-width: 625px; }
+  .engineer-sample h2 { max-width: 23ch; margin-top: 18px; }
+  .engineer-sample p { max-width: 56ch; }
+  .career-rows article, .selected-chronology li { grid-template-columns: 1fr 1.5fr; gap: 4px 23px; align-items: start; }
+  .career-rows article > p:last-child, .selected-chronology li > p { grid-column: 2; grid-row: 1 / 3; }
+  .site-nav-links { gap: 16px; }
+  .work-heading { align-items: flex-start; }
+}
+@media (max-width: 700px) {
+  .site-header { padding-block: 10px 4px; }
+  .site-header nav { gap: 0; }
+  .site-nav-links { justify-content: space-between; gap: 2px; font-size: .9rem; }
+  .engineer-intro h1 { margin: 20px 0; }
+  .engineer-intro { padding-top: 26px; gap: 22px; }
+  .engineer-id span { font-size: .84rem; }
+  .engineer-id img { width: 46px; height: 46px; }
+  .engineer-lead { font-size: 1.04rem; }
+  .engineer-actions { gap: 4px 17px; margin-top: 19px; }
+  .engineer-actions a, .engineer-alt a { font-size: .89rem; }
+  .engineer-actions a.primary-download { padding: 13px 14px; }
+  .engineer-alt { margin-top: 2px; }
+  .engineer-sample { padding: 24px; box-shadow: 5px 7px 0 #dfe2d5; }
+  .sample-heading, .case-overline { font-size: .74rem; }
+  .engineer-sample h2 { font-size: 2.05rem; }
+  .engineer-sample p { font-size: 1rem; }
+  .career-rows article, .selected-chronology li { grid-template-columns: 1fr; gap: 8px; }
+  .career-rows article > p:last-child, .selected-chronology li > p { grid-column: 1; grid-row: auto; }
+  .work-heading { gap: 9px; padding: 20px 0 15px; flex-direction: column; }
+  .work-heading a { min-height: 40px; }
+  .work-filters { gap: 5px; margin-top: 6px; }
+  .work-filters button { padding: 9px; font-size: .86rem; }
+  .career-page { padding-top: 26px; }
+  .career-page dl > div { grid-template-columns: 1fr; }
+  .career-page .career-header h1 { margin-block: 8px; font-size: 2.4rem; }
+  .career-header .career-role { font-size: 1.25rem; }
+  .career-page .engineer-actions { margin-top: 12px; }
+  .career-contacts { gap: 2px 16px; margin-top: 10px; }
+  .career-page section { margin-top: 23px; }
+  .career-page h2 { font-size: 1.55rem; padding-block: 15px; }
+  .career-page article header { display: grid; }
+  .career-page article .career-dates { grid-row: 1; }
+  .career-page .print-control { display: none; }
+  .portfolio-content article header h1:not(#hero-title) { font-size: clamp(1.95rem, 7.7vw, 2.45rem); }
+}
+@media (max-width: 385px) {
+  .container { padding-inline: 16px; }
+  .site-nav-links { font-size: .82rem; }
+  .sample-heading { font-size: .68rem; }
+  .sample-links { gap: 4px 14px; }
+  .sample-links a { font-size: .87rem; }
+  .sample-trace div { font-size: .91rem; }
+  .case-grid article, .engineer-sample { padding: 18px; }
+  .engineer-actions, .engineer-alt { column-gap: 10px; }
+  .engineer-actions a, .engineer-alt a { font-size: .85rem; }
+  .engineer-alt span { display: none; }
+  .engineer-id { gap: 10px; }
+  .work-filters button { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  .career-page .engineer-actions { display: none; }
+  .career-page { margin: 0; padding: 0; }
+  .career-page article, .career-page dl > div { break-inside: avoid; }
+  .career-page h2 { break-after: avoid; font-size: 15pt; padding: 7pt 0; }
+  .career-page section { margin-top: 14pt; }
+  .career-page section > article, .career-page dl > div { padding-block: 6pt; }
+  .career-page article p { font-size: 10.5pt; line-height: 1.35; }
+}

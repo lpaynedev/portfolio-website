@@ -16,6 +16,9 @@ export const metadata: Metadata = {
 export default function WritingIndex() {
   const { current: allCurrent, preLabEngineering, ideas } = getLabPublicationCollections();
   const current = allCurrent.filter(p => p.project?.name !== "OpenClaw Evolutionary Coding Lab");
+  const engineeringArchive = allCurrent
+    .filter(p => p.project?.name === "OpenClaw Evolutionary Coding Lab")
+    .sort((a, b) => (parseInt(a.title, 10) || 0) - (parseInt(b.title, 10) || 0));
   const groups = Array.from(new Set(current.map((publication) => publication.project?.name ?? "Independent experiments")));
   const toolLab = current.find((publication) => publication.slug === "llm-tool-calling-lab-first-release");
   const openClaw = current.find((publication) => publication.slug === "openclaw-engine-progress");
@@ -30,7 +33,7 @@ export default function WritingIndex() {
             <nav aria-label="Writing collections" className="mt-5 flex flex-wrap gap-3">
               <a href="#current-publications" className="mono-button">Project writing</a>
               <a href="#archive" className="mono-button">Earlier writing</a>
-              <Link href="/ideas" className="mono-button">Ideas archive</Link>
+              <Link href="/ideas/" className="mono-button">Ideas archive</Link>
             </nav>
           </header>
           {toolLab || openClaw ? <div className="mt-7 grid gap-4 sm:grid-cols-2" aria-label="Start reading">
@@ -91,6 +94,20 @@ export default function WritingIndex() {
             })}
             {!current.length ? <p className="mt-6">No current Lab reports have been published yet.</p> : null}
           </section>
+          {engineeringArchive.length > 0 && (
+            <details className="mt-7 border border-[var(--rule)] p-5">
+              <summary className="cursor-pointer py-2 font-semibold">Earlier engineering series · OpenClaw</summary>
+              <p className="mt-2 max-w-3xl text-sm leading-7 text-[var(--muted)]">
+                These September 2026 notes trace earlier work on task execution, cancellation and recovery.
+                The December tutorial above follows a separate, smaller example.
+              </p>
+              <ul className="mt-3 divide-y divide-[var(--rule)]">
+                {engineeringArchive.map(entry => <li key={entry.id}>
+                  <Link href={entry.href} className="inline-block py-3 text-[var(--blue)]">{entry.title}</Link>
+                </li>)}
+              </ul>
+            </details>
+          )}
           <section id="archive" data-publication-era="archive" className="mt-10 border-t-2 border-[var(--ink)] pt-5">
             <h2 className="text-xl font-bold uppercase">Earlier writing</h2>
             <p className="mt-3 text-sm leading-7 text-[var(--muted)]">Historical project notes and independent ideas remain available here. They are separate from the current experiments above.</p>
@@ -102,7 +119,7 @@ export default function WritingIndex() {
               <div className="border border-[var(--rule)] p-5">
                 <h3 className="font-bold">Research &amp; ideas</h3>
                 <p className="mt-3 text-sm leading-7 text-[var(--muted)]">{ideas.length} retained essays on evaluation, observability, and safety. Speculative thought experiments are labeled separately.</p>
-                <Link href="/ideas" className="mono-button mt-4">Browse Ideas Archive -&gt;</Link>
+                <Link href="/ideas/" className="mono-button mt-4">Browse Ideas Archive -&gt;</Link>
               </div>
             </div>
           </section>

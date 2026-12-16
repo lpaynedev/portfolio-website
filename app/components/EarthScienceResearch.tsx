@@ -22,9 +22,9 @@ export default function EarthScienceResearch() {
     <ArticleChrome
       backHref="/projects/"
       backLabel="Back to work"
-      eyebrow="Engineering case study / Earth Science Metadata Agent"
-      title="From an Earth science question to a search you can audit"
-      subtitle="An independent Python prototype that turns plain-language questions into NASA Common Metadata Repository searches and makes it possible to inspect where the resulting dataset leads came from."
+      eyebrow="Engineering case study / Earth Science Dataset Search"
+      title="How I built a search API for Earth science data"
+      subtitle="I built a Python API that translates a question into a search of NASA’s public Common Metadata Repository. The response shows which records came back and the dates and places they cover. This was an independent prototype."
       details={[
         { label: 'Author', value: 'Luke Payne' },
         { label: 'Stack', value: 'Python · LangGraph · FastAPI · Chroma' },
@@ -35,10 +35,10 @@ export default function EarthScienceResearch() {
       <div className="bic-research">
         <CaseStudySummary
           built="A FastAPI and LangGraph prototype that translates research questions into searches of NASA’s public metadata."
-          verified="The implementation distinguishes returned catalog records from suggested leads and exposes what it searched. The regression tests use mostly controlled responses, not a live relevance benchmark."
-          inspect={<>Trace a <SiteLink className="accent-link" href="#example">precipitation search walkthrough</SiteLink> or browse the <SiteLink className="accent-link" href={repo}>Python source and setup</SiteLink>.</>}
+          verified="All 29 tests passed on a local run, including checks for caching and failed requests. Most use controlled responses. Live search quality is still unmeasured."
+          inspect={<>See the <a className="accent-link" href={code + "/cmr_agent/cmr/client.py"}>Python client</a>, its <a className="accent-link" href={code + "/tests/test_collection_cache.py"}>cache test</a> and a <SiteLink className="accent-link" href="#example">precipitation example</SiteLink>.</>}
         />
-        <ArticleSection id="brief" label="01 / Problem" title="A research question is not a catalog query">
+        <ArticleSection id="brief" label="01 / Problem" title="Finding the right records">
           <p>I built this prototype to explore the work between asking a question and finding data worth checking. Someone investigating regional rainfall might know the phenomenon, place, and period, but not a NASA product name. A language model can suggest one immediately. That does not tell the researcher whether its metadata covers the requested period, or whether individual records cover the area they care about.</p>
           <p>I used NASA’s public Common Metadata Repository (CMR) as the source for catalog records and gave the model a bounded role: help turn the request into a search and explain what came back. The point was to give someone a useful starting list they could verify. This is independent work, not an official NASA product or an operational service.</p>
           <figure className="bic-figure">
@@ -54,7 +54,7 @@ export default function EarthScienceResearch() {
         <ArticleSection id="workflow" label="02 / Design" title="Put the search plan before the answer">
           <p>The full FastAPI query runs a LangGraph workflow. Its steps run in sequence, so intent, validation, the plan, the actual searches, and the summary have separate responsibilities. Concurrent work happens inside the CMR request stage, not across the agents in the graph.</p>
           <figure className="bic-figure">
-            <ol className="bic-flow" aria-label="Earth Science Metadata Agent query workflow">
+            <ol className="bic-flow" aria-label="Earth Science Dataset Search query workflow">
               <li><strong>Interpret the question</strong><span>Extract intent and infer date or area filters when possible; collect relevant local reference snippets separately.</span></li>
               <li><strong>Check and plan</strong><span>Record feasibility and build candidate searches. If validation fails, the full graph skips the catalog stage.</span></li>
               <li><strong>Retrieve records</strong><span>Query CMR for collections, variables, and granules as the plan requires. Use caching, retries, and a circuit breaker in the search integration.</span></li>
@@ -62,6 +62,7 @@ export default function EarthScienceResearch() {
             </ol>
             <figcaption>The planner can propose a route to the evidence. The metadata returned by the catalog is the evidence. <SiteLink href={code + '/cmr_agent/graph/pipeline.py'}>Inspect the graph and output schema</SiteLink></figcaption>
           </figure>
+          <p>I limited each request to three attempts with increasing delays. That gives a brief interruption time to clear, but a failing request can keep the caller waiting. After repeated failures the circuit breaker temporarily stops new requests from reaching the catalog. <SiteLink href={code + '/tests/test_circuit_breaker.py'}>Inspect the failure test</SiteLink></p>
           <p>Chroma gives the prototype a way to retrieve snippets from locally ingested reference documents. Those snippets are a separate source of context and do not confirm that a NASA collection was returned. The optional hosted language-model routes have deterministic fallbacks, so the documented local setup can run without paid model keys. Catalog queries still use the internet, and local embeddings may require a first-run download.</p>
         </ArticleSection>
 
@@ -103,8 +104,8 @@ export default function EarthScienceResearch() {
           <p>Some numbers are deliberately absent: the code leaves unmeasured API-call counts and retry totals unset. The local retrieval layer has a more consequential ambiguity: an empty result can mean no matching documents or a store failure. I would surface those states separately before relying on retrieval in a deployment.</p>
         </ArticleSection>
 
-        <ArticleSection id="evaluation" label="05 / Evidence" title="What the prototype establishes, and what it does not">
-          <p>The repository contains regression tests for planning, coverage summaries, caching, fallback behavior, session state, provenance, and stream routing. Most integration tests substitute controlled responses for live services, which makes them useful for checking behavior under repeatable conditions. They do not establish whether today’s catalog or a model provider returns useful results for real research requests. This case study does not report a new run or a measured speedup.</p>
+        <ArticleSection id="evaluation" label="05 / Evidence" title="What the tests cover">
+          <p>On December 16, 2026 (UTC), the local Python 3.12 run of <code>python -m pytest -q</code> passed 29 tests at <SiteLink href={repo + "/tree/d1ee72fcb48b214a039807dd9596d7433b7b07c8"}>revision d1ee72f</SiteLink>. In the cache test, running the same plan twice required one collection ID lookup. Fifteen dependency warnings remained. The suite uses controlled responses to make failures repeatable. I would need live queries and expert review to measure relevance.</p>
           <p>The application searches descriptions of datasets. It does not fetch and analyze the underlying observations, perform an exhaustive inventory, or establish that one product is scientifically better than another. The local web server also lacks authentication and durable session storage; restarting it loses conversation history. A system that returns a sensible answer once is not yet a dependable service.</p>
         </ArticleSection>
 

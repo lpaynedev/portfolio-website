@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import ArticleChrome, { ArticleSection } from './ArticleChrome';
+import CaseStudySummary from './CaseStudySummary';
 import Footer from './Footer';
 import Navigation from './Navigation';
 import SiteLink from './SiteLink';
@@ -126,34 +127,47 @@ const smartImage: Study = {
 };
 
 const fuguely: Study = {
-  title: 'Keep a music lesson’s calendar and payment state in agreement',
-  subtitle: 'An archived, private-source prototype for independent music teachers and students. The case study focuses on the booking and cancellation model, not on a live product.',
+  title: 'Fuguely · Cancel one lesson, keep the series',
+  subtitle: 'I built a scheduling prototype for music teachers. When a student cancels one Tuesday, the teacher can offer that time to someone else and keep next Tuesday’s lesson in place.',
   problem: <>
-    <p>A music lesson looks simple on a calendar. The harder case is a weekly student canceling one date: the studio needs to preserve the rest of the series, explain what happens to the now-open time, and show whether the student can book a makeup lesson or receive money back.</p>
-    <p>I built Fuguely to keep the teacher’s availability and the student’s next action connected to the same lesson workflow. The teacher and student have different views, but they should never have to reconcile contradictory versions of the lesson.</p>
+    <p>A weekly student can miss one lesson without giving up their place. The teacher needs to know who can book the opening. The student needs to know whether the missed lesson qualifies for a makeup credit.</p>
+    <p>In this Next.js and Firestore version of Fuguely, I kept the weekly booking intact and recorded an exception for the date. That makes later lessons predictable. The tradeoff is that the availability check has to reconcile the series, any exceptions and existing one-time bookings before it can show a slot.</p>
   </>,
   workflow: [
-    { title: 'Publish availability', body: 'The teacher sets lesson times the student can request.' },
-    { title: 'Record the request', body: 'The recurring booking path can create a pending request for teacher review rather than an immediately confirmed lesson.' },
-    { title: 'Confirm the lesson', body: 'The lesson approval path updates the record and attempts notifications separately from the scheduling update.' },
-    { title: 'Handle changes', body: 'Cancellation logic distinguishes a single date from a recurring series and checks whether a paid lesson qualifies for a credit.' },
+    { title: 'Set the rule', body: 'The teacher decides whether students can request one-time bookings.' },
+    { title: 'Cancel a date', body: 'A single cancellation marks the lesson canceled and records the date against the series.' },
+    { title: 'Check availability', body: 'The booking view checks existing reservations before offering an eligible opening.' },
+    { title: 'Check credit', body: 'The cancellation path also checks whether a paid lesson qualifies for a teacher-specific makeup credit.' },
   ],
-  flowNote: 'This follows the product’s documented journey and inspected code paths. It is not a verified end-to-end transaction, and the notification path does not prove email delivery.',
+  flowNote: 'I verified these paths in source. A credit covers a future lesson. It does not send money back to the student’s card.',
   example: <>
-    <div className="bic-trace">
-      <h3>One missed lesson, not the whole series</h3>
-      <p>Imagine a student with a weekly lesson who cancels just one paid session with sufficient notice. The single-cancellation path records the canceled date. For an eligible student cancellation, the inspected code can record a teacher-specific lesson credit. That credit is not a refund to the original payment method.</p>
-    </div>
-    <p>That distinction matters for the next booking. A student should know whether they have a makeup credit or can expect money back, and the teacher should be able to see what happened without piecing it together from messages.</p>
+    <figure className="bic-figure">
+      <div className="bic-traces">
+        <div className="bic-trace">
+          <h3>Before the cancellation</h3>
+          <p>First Tuesday, 4 pm · Weekly student</p>
+          <p>Next Tuesday, 4 pm · Weekly student</p>
+        </div>
+        <div className="bic-trace">
+          <h3>After one cancellation</h3>
+          <p>First Tuesday, 4 pm · Open for one booking</p>
+          <p>Next Tuesday, 4 pm · Weekly student</p>
+        </div>
+      </div>
+      <figcaption>Illustrative schedule with one-time bookings enabled and no conflicting reservations. All times are fictional.</figcaption>
+    </figure>
+    <p>The eligibility decision is separate. A slot can be available even if the cancellation did not qualify for a makeup credit.</p>
   </>,
   evidence: <>
-    <p>The repository documents role-specific screens and includes booking, approval, messaging, cancellation, and billing code. It does not establish a live beta, successful email delivery, payment settlement, or production readiness. Separate calendar and payment writes also deserve failure testing: a cancellation that succeeds while the credit update fails must be visible and recoverable.</p>
+    <p>I checked the single-date and whole-series branches in the cancellation handler, and the booking view’s treatment of a canceled occurrence. The calendar and credit records are separate writes. If only one succeeds, the system needs a way to detect the mismatch and recover.</p>
+    <p>This walkthrough describes the TypeScript, Next.js and Firestore prototype. Its source is private. The code review covers booking logic. I haven’t verified a live pilot or payment settlement.</p>
   </>,
   next: <>
-    <p>I would start with one synthetic teacher account and one synthetic student account in a sandbox: request a recurring time, approve it, cancel one occurrence, and check that both views agree about the next lesson and the credit. Then repeat the cancellation and simulate notification or credit failure. The test passes only if it avoids duplicate credit and gives both users a clear account of what did and did not happen.</p>
-    <p>The studio value to test is less time spent resolving makeup lessons and payment questions. A short pilot with staged cases would tell me more about that than adding another billing feature.</p>
+    <p>I would create a recurring lesson in a sandbox, cancel one date twice and verify that the two calendars agree, the next lesson stays booked and the student receives at most one credit. Then I’d interrupt the credit update and check how the teacher can recover.</p>
   </>,
-  privateSourceNote: 'Based on the private repository’s product documentation and its booking, approval, and cancellation routes. Private source, demos, and studio or student records are not included.',
+  sourcesTitle: 'Project history',
+  sources: [{ label: 'Early scheduling work from December 2022', href: 'https://github.com/lpaynedev/fuguely-site/commit/eaa7426372ca776efef8b9e6012d29cb1d69d40e' }],
+  privateSourceNote: 'The public commit documents an earlier implementation. This case study covers the later private prototype.',
 };
 
 const studies: Record<string, Study> = {
@@ -172,7 +186,7 @@ export default function ArchivedProjectResearch({ project }: { project: Portfoli
     <ArticleChrome
       backHref="/projects/"
       backLabel="Back to projects"
-      eyebrow={`Project archive / ${project.title}`}
+      eyebrow={project.id === 'fuguely' ? 'Independent product / Fuguely' : `Project archive / ${project.title}`}
       title={study.title}
       subtitle={study.subtitle}
       details={[
@@ -190,6 +204,11 @@ export default function ArchivedProjectResearch({ project }: { project: Portfoli
       ]}
     >
       <div className="bic-research">
+        {project.id === 'fuguely' && <CaseStudySummary
+          built="Teacher and student scheduling flows with one-time bookings, recurring lessons and cancellation rules."
+          verified="The source separates a single missed date from a series cancellation. A separate check determines makeup eligibility."
+          inspect={<>Compare the <a className="accent-link" href="#example">two calendars</a> and see the <a className="accent-link" href="#sources">early public work</a>.</>}
+        />}
         <ArticleSection id="problem" label="01 / Problem" title="What I built and why">{study.problem}</ArticleSection>
         <ArticleSection id="workflow" label="02 / Design" title="How it works">
           <figure className="bic-figure">

@@ -1,170 +1,107 @@
-/* Curated project stories. Evidence snapshots are illustrative, never live model inference. */
 import Image from "next/image";
-import SiteLink from './SiteLink';
-import BiCDemo from './BiCDemo';
-import { projects } from '../data/portfolio';
+import Link from "next/link";
+import { experience, resumeDownloads } from "../data/portfolio";
+
+const search = "https://github.com/lpaynedev/NASA_CMR_AGENT";
+const cacheCheck = search + "/blob/d1ee72fcb48b214a039807dd9596d7433b7b07c8/tests/test_collection_cache.py";
+const scores = "https://github.com/lpaynedev/llm-tool-calling-lab/blob/v0.1.0/RESULTS.md";
+
 export function StudioIntro() {
-    return <>
-      <section className="hero" aria-labelledby="hero-title">
-        <div>
-          <div className="eyebrow">Software Engineer | Applied AI &amp; LLM Evaluation</div>
-          <h1 id="hero-title">I&apos;m Luke.</h1>
-          <p className="intro"><strong>I build and test AI tools that run on your own hardware.</strong> I connect models to existing software, automate repetitive steps, and measure where the results hold up.</p>
-          <p className="intro mt-4">At ADNET, I built and tested Python backend services and APIs. <SiteLink href="/resume/" className="accent-link">See my résumé</SiteLink></p>
-          <div className="actions"><SiteLink className="button" href="#work">See what I’ve built</SiteLink><SiteLink className="text-link" href="/contact/">Get in touch</SiteLink></div>
-          <div className="portrait-row"><Image src="/images/headshot2026.webp" alt="Luke Payne" width={43} height={43}/><div><span>Python · TypeScript · LLM evaluation</span><span>Remote, Virginia</span></div></div>
-        </div>
-        <figure className="hero-proof">
-          <div className="hero-proof-frame">
-            <div className="hero-proof-header">
-              <span className="eyebrow">A tool I built</span>
-              <span className="hero-proof-label">Local run · Synthetic data</span>
-            </div>
-            <h2>LLM Tool Calling Lab</h2>
-            <div className="hero-proof-image">
-              <Image
-                src="/images/lab/llm-tool-calling-lab/01-question-and-evidence.png"
-                alt="Actual Tool Calling Lab screenshot: a question about a dataset, the model’s answer and an evidence table with validation error."
-                width={1440}
-                height={1050}
-                priority
-                sizes="(max-width: 700px) 90vw, 480px"
-              />
-            </div>
-          </div>
-          <figcaption>
-            <p>In this demo, a local model calls a machine-learning tool. The app shows what the tool returned so you can check it against the model’s answer.</p>
-            <SiteLink className="text-link" href="/lab/llm-tool-calling-lab-first-release/">See the original run and what I found</SiteLink>
-          </figcaption>
-        </figure>
-      </section>
-
-      </>;
-}
-const homeProof = [
-  {
-    label: "Featured tutorial / Part One",
-    title: "Can a local model fix its own code?",
-    description: "Follow a real test-guided Python repair. See the original error, the code change, and the checks that passed.",
-    href: "/lab/evolutionary-coding-part-1/",
-  },
-  {
-    label: "Tool use and evaluation",
-    title: "LLM Tool Calling Lab",
-    description: "A local assistant that runs specialized ML tools and shows the results. I tested tool execution and answer accuracy separately, so a successful run could not hide a wrong answer.",
-    href: "/projects/llm-tool-calling-lab/",
-  },
-  {
-    label: "APIs and data integration",
-    title: "Earth Science Metadata Agent",
-    description: "A plain-language interface to a public Earth science catalog. It shows which search ran and separates collection matches from individual data records the catalog returned.",
-    href: "/projects/nasa-cmr-agent/",
-  },
-  {
-    label: "Local developer tools",
-    title: "AutoAgent",
-    description: "A local code-review prototype that turns model output into structured findings, stores feedback, and shows when the model or retrieval service fails.",
-    href: "/projects/autoagent/",
-  },
-];
-
-export function HomeSelectedWork() {
   return (
-    <section className="work selected-work" id="work" aria-labelledby="work-title">
-      <div className="section-top"><h2 id="work-title">Selected work</h2></div>
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {homeProof.map(({ label, title, description, href }) => (
-          <article className="selected-card flex flex-col" key={href}>
-            <p className="eyebrow text-[var(--blue)]">{label}</p>
-            <h3>{title}</h3>
-            <p>{description}</p>
-            <div className="project-actions mt-auto pt-4">
-              <SiteLink className="text-link" href={href} aria-label={href.startsWith("/lab/") ? "Read Part One of the Evolutionary Coding Lab" : `Read the ${title} case study`}>{href.startsWith("/lab/") ? "Read Part One ↗" : "Read the case study ↗"}</SiteLink>
-            </div>
-          </article>
-        ))}
+    <section className="engineer-intro" aria-labelledby="hero-title">
+      <div>
+        <div className="engineer-id">
+          <Image src="/images/headshot2026.webp" alt="" width={54} height={54} priority />
+          <div><strong>Luke Payne</strong><span>Virginia, US · Open to fully remote roles</span></div>
+        </div>
+        <h1 id="hero-title">Backend software <em>engineer.</em></h1>
+        <p className="engineer-lead">
+          I built and tested <strong>Python APIs</strong> at ADNET Systems. At Verint, I shipped
+          customer-facing features in <strong>TypeScript and Node.js</strong> and made a B2B SaaS product easier to maintain.
+        </p>
+        <div className="engineer-actions">
+          <a className="primary-download" download href={resumeDownloads.backend}>Backend résumé <span>PDF ↓</span></a>
+          <Link href="/resume/">Experience &amp; skills →</Link>
+        </div>
+        <p className="engineer-alt"><a download href={resumeDownloads.ai}>Applied AI résumé ↓</a><span aria-hidden="true">·</span><Link href="/projects/llm-tool-calling-lab/">LLM evaluation →</Link></p>
       </div>
+      <aside className="engineer-sample" aria-labelledby="cache-check">
+        <div className="sample-heading"><span>Independent project</span><span>Python / FastAPI</span></div>
+        <h2 id="cache-check">One lookup for two searches.</h2>
+        <p>My Earth science search API caches collection records. Here’s the test I use to check that it reuses them.</p>
+        <figure>
+          <div className="sample-trace" aria-hidden="true">
+            <div><span>01</span><code>rain</code><span>→</span><strong>Look up C1</strong></div>
+            <div><span>02</span><code>rain</code><span>→</span><strong>Reuse C1</strong></div>
+          </div>
+          <figcaption>Two runs with a test client make one collection ID lookup.</figcaption>
+        </figure>
+        <div className="sample-links"><a href={cacheCheck}>Read the test ↗</a><Link href="/projects/nasa-cmr-agent/">Case study →</Link></div>
+      </aside>
     </section>
   );
 }
 
+export function ProfessionalWork() {
+  return <section aria-labelledby="professional" className="work-block">
+    <header className="work-heading">
+      <h2 id="professional">Professional experience</h2>
+      <Link href="/resume/#experience">Full résumé →</Link>
+    </header>
+    <div className="career-rows">
+      {experience.map((job, index) => (
+        <article key={job.title}>
+          <p className="career-dates">{job.dates.replace(" - ", " – ")}</p>
+          <div><h3>{job.title}</h3><p>{job.detail}</p></div>
+          <p>{index === 0 ? "I built and tested Python backend services and APIs." : job.bullets.join(" ")}</p>
+        </article>
+      ))}
+    </div>
+  </section>;
+}
+
+const studies = [
+  {
+    id: "nasa-cmr-agent", title: "Earth Science Dataset Search", kind: "Backend · Prototype",
+    stack: "Python / FastAPI / pytest",
+    question: "What happens when a catalog stops responding?",
+    detail: "I added retries for brief failures and a circuit breaker for longer outages. In a local test, the client stopped sending requests after it reached the failure threshold.",
+    evidence: search + "/blob/main/tests/test_circuit_breaker.py", evidenceName: "Failure test ↗",
+  },
+  {
+    id: "fuguely", title: "Fuguely", kind: "Product · Prototype",
+    stack: "TypeScript / Next.js / Firestore",
+    question: "A student cancels Tuesday. What happens next week?",
+    detail: "I separated a single cancellation from the weekly booking. A teacher can offer that opening once while keeping future lessons on the calendar. The source is private.",
+    evidence: "/projects/fuguely/#example", evidenceName: "Calendar example →",
+  },
+  {
+    id: "llm-tool-calling-lab", title: "LLM Tool Calling Lab", kind: "Applied AI · Experiment",
+    stack: "Python / Ollama / scikit-learn",
+    question: "Can the right tool still produce a wrong answer?",
+    detail: "I compared two prompts on 24 synthetic datasets. Both passed 40 of 48 structural checks. After unblinded AI review, 33 baseline and 31 planning conversations passed.",
+    evidence: scores, evidenceName: "Frozen results ↗",
+  },
+];
+
 export function FlagshipWork() {
-  const lab = projects.find(project => project.id === "llm-tool-calling-lab")!;
-  return <section className="work selected-work" id="work" aria-labelledby="work-title">
-    <div className="section-top"><h2 id="work-title">Independent Research in Local AI</h2><span className="eyebrow">Featured experiment / v0.1.0</span></div>
-    <article className="selected-card local-research-card" aria-labelledby="local-lab-title">
-      <div>
-        <p className="eyebrow">Tool use / Evaluation</p>
-        <h3 id="local-lab-title">{lab.title}</h3>
-        <p>Can a local language model use a specialized ML model, then explain the result correctly? I built a test bed that scores tool execution separately from the answer so a valid model fit doesn’t hide a bad explanation.</p>
-        <div className="project-actions"><SiteLink href={lab.caseStudyUrl}>Read the case study ↗</SiteLink><SiteLink href="/lab/llm-tool-calling-lab-first-release/">Read the evaluation ↗</SiteLink></div>
-      </div>
-      <aside className="local-research-evidence" aria-label="Published evaluation result">
-        <p className="eyebrow">What the published experiment showed</p>
-        <dl><div><dt>Generic instructions</dt><dd>33/48</dd></div><div><dt>Added planning instructions</dt><dd>31/48</dd></div></dl>
-        <p>Added planning didn’t improve pass rates in this synthetic benchmark. These results are from one backend, not a test of general reasoning or production reliability.</p>
-      </aside>
-    </article>
+  return <section id="work" className="work-block" aria-labelledby="studies">
+    <header className="work-heading">
+      <h2 id="studies">Independent projects</h2>
+      <a href="https://github.com/lpaynedev/lpaynedev/blob/main/PROJECTS.md">GitHub index ↗</a>
+    </header>
+    <div className="case-grid">
+      {studies.map((study) => (
+        <article key={study.id}>
+          <p className="case-overline">{study.kind}</p>
+          <h3><Link href={"/projects/" + study.id + "/"}>{study.title}</Link></h3>
+          <p className="case-tech">{study.stack}</p>
+          <h4>{study.question}</h4>
+          <p>{study.detail}</p>
+          <div className="case-links"><Link href={"/projects/" + study.id + "/"}>Case study →</Link>
+            <a href={study.evidence}>{study.evidenceName}</a></div>
+        </article>
+      ))}
+    </div>
   </section>;
-}
-
-export function ExperimentalWork() {
-    return <><section className="work" id="experiments" aria-labelledby="experiments-title">
-        <div className="section-top"><h2 id="experiments-title">Further experiments.</h2><span className="eyebrow">Three deeper stories / architecture, experiments &amp; evidence</span></div>
-        <nav className="work-index" aria-label="Featured projects"><SiteLink href="#openclaw"><span>01</span>OpenClaw Evolutionary Lab</SiteLink><SiteLink href="#bic"><span>02</span>Brain in Computer</SiteLink><SiteLink href="#llm-lab"><span>03</span>LLM Tool Calling Lab</SiteLink></nav>
-
-        <article className="flagship" id="openclaw" aria-labelledby="openclaw-title">
-          <div className="flagship-head"><span className="eyebrow">01 / OpenClaw Evolutionary Coding Lab</span><span className="status-label">Verified local repair</span></div>
-          <div className="flagship-grid">
-            <div>
-              <h3 id="openclaw-title">Can a local model fix its own code?</h3>
-              <p className="lead">A Python word counter had one failing test. Qwen ran on my PC and proposed a better version.</p>
-              <p className="story">The lab checked the revision against the same tests and sent the tested function right back to my normal OpenClaw Companion chat.</p>
-              <div className="project-actions"><SiteLink href="/projects/openclaw-evolutionary-lab/">Read Part One ↗</SiteLink></div>
-            </div>
-            <figure className="artifact">
-              <div className="artifact-top"><span>VERIFIED COMPANION RUN</span><span>QWEN 27B / RTX 5080</span></div>
-              <div className="receipt-number">6/7 → 7/7</div>
-              <div className="receipt-title">visible tests before and after the revision</div>
-              <figcaption>All eight separate tests passed before and after. This is evidence of one test-guided repair, not recursive self-improvement.</figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <article className="flagship bic-head" id="bic" aria-labelledby="bic-title">
-          <div className="flagship-head"><span className="eyebrow">02 / Brain in Computer (BiC)</span><span className="status-label">Research prototype / public CPU inference demo</span></div>
-          <div className="flagship-grid">
-            <div><h3 id="bic-title">Learning a lesson<br />isn’t the same as<br />reusing its meaning.</h3><p className="lead">A small neural learner, an external local tutor, and English worlds whose answers can be checked.</p><p className="story">BiC teaches and tests temporary meanings, colors, counts and switches. The tutor proposes bounded lesson choices; the learner answers on its own during evaluation. A saved learning loop supports practice, retention checks and full-state continuation.</p><div className="focus-note"><strong>My focus</strong>I’m shaping the research questions and evidence standards: keep the tutor outside the learner’s answers, verify lesson meanings, and assess acquisition, retention and unfamiliar composition separately. AI-assisted experiments preserve failed candidates as well as promising results.</div><div className="project-actions"><SiteLink href="/projects/bic/">Read the case study ↗</SiteLink><SiteLink href="https://github.com/lpaynedev/BiC/blob/main/docs/PUBLIC_DEMO.md">Run the CPU demo ↗</SiteLink><SiteLink href="https://github.com/lpaynedev/BiC/blob/main/docs/SHARED_RATE_RESULTS.md">Read the controlled comparison ↗</SiteLink></div></div>
-            <figure className="artifact"><div className="artifact-top"><span>RECORDED CPU DEMO</span><span>REPLAY / NOT LIVE INFERENCE</span></div><BiCDemo /><figcaption>Actual observation bytes and generated replies from the published <SiteLink href="https://github.com/lpaynedev/BiC/blob/main/assets/demo-observations.json">27-turn demo record</SiteLink>. Four hand-written scenarios, not a benchmark. The 2,264,725-parameter research candidate runs without the tutor; it failed the full promotion gate.</figcaption></figure>
-          </div>
-          <div className="study-strip" aria-label="Bounded learning-rate comparison results"><div className="study-stat"><strong>+24.375 pp</strong><span>Lower-rate acquisition advantage<br />across 12 equally weighted cells</span></div><div className="study-stat"><strong>479 / 480</strong><span>Retention checks passed<br />one failure still blocks promotion</span></div><div className="study-stat negative"><strong>0 / 96</strong><span>Unfamiliar composition pairs<br />sequence: 1 / 96</span></div></div><p className="study-context">One inherited learning lineage; identical lesson exposure; restricted English grammar and repeatedly observed evaluation banks. Improved acquisition did not meet the complete capability and retention requirements.</p>
-          <div className="feature-bottom"><div><h4>A working artifact, with a boundary</h4><p>The public release includes source, a CPU inference asset and compact evidence. The demo shows successes and errors without an LLM answering for the learner. It is distinct from the retained home learner and the older simulated-desktop labs.</p></div><div className="boundary"><h4>The open research question</h4><p>Reliable unfamiliar composition, useful tutor advantage and learned curriculum selection remain unproven. The small English worlds do not establish arbitrary language understanding, general reasoning or control of real desktop applications.</p></div></div>
-        </article>
-
-        <article className="flagship lab-feature" id="llm-lab" aria-labelledby="llm-title">
-          <div className="flagship-head"><span className="eyebrow">03 / LLM Tool Calling Lab</span><span className="status-label">Released experiment / v0.1.0</span></div><div className="flagship-grid"><div><h3 id="llm-title">A useful model fit.<br />An unreliable answer.</h3><p className="story">A local chatbot can run a valid ML tool and still miss what the follow-up asks. This released test bed makes the method, data and artifacts inspectable, then scores the conversation separately from the fit.</p><div className="focus-note"><strong>My focus</strong>I define the tool interfaces and evaluation controls: keep test labels outside the conversation, separate execution from answer quality, and count failed episodes. The implementation and review process are AI-assisted.</div><div className="lab-outcome"><strong>33/48 generic · 31/48 structured</strong><br />Added planning showed no observed completion benefit.<br />Only 5/24 anomaly conversations passed.</div><p className="story">24 synthetic held-out datasets, two fixed-seed repeats per arm, one backend and unblinded AI reviews by implementation agents. No general superiority or production reliability is established.</p><div className="project-actions"><SiteLink href="/projects/llm-tool-calling-lab/">Read the case study ↗</SiteLink><SiteLink href="https://github.com/lpaynedev/llm-tool-calling-lab/releases/tag/v0.1.0">Inspect source &amp; frozen evidence ↗</SiteLink></div></div><figure className="artifact"><Image loading="eager" width={1440} height={1050} className="lab-screenshot" src="/images/lab/llm-tool-calling-lab/01-question-and-evidence.png" alt="Actual LLM Tool Calling Lab interface showing a synthetic prediction question and an expandable evidence table"/><figcaption>Actual application screenshot from the existing release article. This separate post-release synthetic demonstration is excluded from the frozen benchmark. Model-generated wording in the screenshot is not a statistical significance claim.</figcaption></figure></div>
-        </article>
-      </section>
-
-      </>;
-}
-export function SupportingWork({ exclude = [] }: { exclude?: string[] } = {}) {
-  return <section className="supporting" aria-labelledby="supporting-title">
-    <div className="eyebrow">More software and experiments</div><h2 id="supporting-title">Other work to explore.</h2>
-    <p className="supporting-intro">Additional product prototypes and research experiments, with their current limits documented.</p>
-    {[
-      { title: "Earth Science Metadata Agent", status: "Independent prototype / public NASA APIs", description: "Turns plain-language questions into public metadata searches. Not an official NASA product or an operational service.", href: "/projects/nasa-cmr-agent/" },
-      { title: "AutoAgent", status: "Experimental local application", description: "Local code critiques, structured findings, SQLite feedback and retrieval of earlier examples. Model and retrieval errors remain visible.", href: "/projects/autoagent/" },
-      { title: "Brain in Computer (BiC)", status: "Research prototype", description: "Controlled experiments with a small neural learner, verified curricula and explicit learning and retention limits.", href: "/projects/bic/" },
-      { title: "OpenClaw Evolutionary Coding Lab", status: "Verified local repair", description: "A local model revises Python from test feedback, and the lab returns the tested result in Companion.", href: "/projects/openclaw-evolutionary-lab/" },
-    ].filter(project => !exclude.includes(project.href)).map(project => <article className="support-row" key={project.title}><div><h3>{project.title}</h3><span className="small-status">{project.status}</span></div><p>{project.description}</p><SiteLink href={project.href} aria-label={'Read case study: ' + project.title}>Read case study ↗</SiteLink></article>)}
-  </section>;
-}
-export function WorkingNotes() {
-    return <><section className="next" id="next" aria-labelledby="next-title">
-        <div><span className="plan-badge">On the drawing board · not built</span><h2 id="next-title">An alert is a starting point.<br />What comes next?</h2><p>The next Lab direction is automatic composition of different ML tools. The product hypothesis: a local telemetry workbench where metrics and an alert lead to evidence, uncertainty, and useful next checks.</p><p>Changing-condition anomaly detection comes first, with regime prediction as a transfer task. The planned 40–60-hour first milestone still needs an implementation and evaluation.</p><SiteLink className="text-link" href="/lab/llm-tool-calling-lab-first-release/">Start with what v0.1 actually tested ↗</SiteLink></div>
-        <div className="flow"><div className="flow-head"><span>PROPOSED EXPERIENCE</span><span>NO LIVE RESULTS</span></div><div className="flow-box"><span>01</span>Bring metrics + an alert</div><div className="flow-arrow" aria-hidden="true">↓</div><div className="flow-box"><span>02</span>Investigate with bounded ML tools</div><div className="flow-arrow" aria-hidden="true">↓</div><div className="flow-box"><span>03</span>Inspect evidence, uncertainty &amp; next checks</div><small>v0.1 compared estimator selection.<br />Automatic model composition is future work.</small></div>
-      </section>
-      <section className="about" id="about" aria-labelledby="about-title"><div><div className="eyebrow">A note on how I work</div><h2 id="about-title">Curiosity needs<br />something to push against.</h2></div><div><p>I build software around models: APIs, retrieval workflows, useful interfaces and results that can be inspected.</p><p><strong>My research focus is local AI systems.</strong> Clear interfaces, testing and honest limits help turn an interesting prototype into something that can be evaluated and improved.</p><p>I use AI-assisted development to explore implementations. I want the decisions, trade-offs, and limits to be as inspectable as the code.</p></div></section>
-    </>;
 }

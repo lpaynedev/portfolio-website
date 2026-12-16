@@ -1,3 +1,4 @@
+import { profileMetadata } from "../../profileMetadata";
 import type { Metadata } from "next";
 import SiteLink from "../../components/SiteLink";
 import BiCResearch from "../../components/BiCResearch";
@@ -30,11 +31,9 @@ export function generateMetadata({ params }: ProjectCaseStudyPageProps): Metadat
     description: "Part One of Evolutionary Coding on Local Hardware, with a verified Python repair and its test results.",
     alternates: { canonical: "/lab/evolutionary-coding-part-1/" },
   };
-  return {
-    title: project ? `${project.title} Case Study | Luke Payne` : "Project Case Study | Luke Payne",
-    description: project?.description,
-    alternates: project ? { canonical: `/projects/${project.id}/` } : undefined,
-  };
+  return project
+    ? profileMetadata(project.title + " | Luke Payne", project.description, "/projects/" + project.id + "/")
+    : { title: "Project Case Study | Luke Payne" };
 }
 
 function ProjectAction({href,children}:{href:string;children:React.ReactNode}){return <SiteLink href={href} className="mono-button">{children}</SiteLink>;}

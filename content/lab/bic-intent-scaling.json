@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "id": "LAB-BIC-INTENT-001",
+    "slug": "bic-intent-scaling",
+    "title": "Does a wider BiC understand intent better?",
+    "description": "A controlled comparison of three small neural learners on synthetic intent classification. More parameters did not improve familiar-pair accuracy and did not fix sensitivity to wording.",
+    "date": "2026-12-30",
+    "type": "Experiment",
+    "project": {
+      "id": "bic",
+      "name": "Brain in Computer (BiC)",
+      "href": "/projects/bic/"
+    },
+    "tags": [
+      "Neural learning",
+      "Intent classification",
+      "Local ML",
+      "PyTorch",
+      "Evaluation"
+    ],
+    "outcome": {
+      "classification": "not-supported",
+      "summary": "At the same 128 examples and 96 updates, the 2.26M model scored 96/96 familiar pair trials; 4.99M scored 92/96 and 10.01M scored 94/96. A 1,848-coefficient linear baseline also reached 96/96 and transferred better to familiar words in new frames."
+    },
+    "status": "published",
+    "reviewStatus": "approved",
+    "evidence": [
+      {
+        "id": "bic-source",
+        "label": "Public BiC source",
+        "href": "https://github.com/lpaynedev/BiC",
+        "kind": "Source"
+      },
+      {
+        "id": "bic-original",
+        "label": "Earlier BiC research and learning limits",
+        "href": "/projects/bic/",
+        "kind": "Case study"
+      }
+    ]
+  },
+  "provenance": {
+    "origin": "reviewed-candidate",
+    "summary": "AI-assisted research article based on a completed controlled local GPU experiment and independent replay. The public BiC source provides the architecture reference; the scaling study is a separate experimental adaptation."
+  },
+  "quote": "A model can classify every familiar pair correctly and still fail when the words move.",
+  "sections": [
+    {
+      "title": "The question I wanted to answer",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "BiC began as an experiment in making a small neural learner that can acquire and retain simple behavior. One possible application is intent classification: identify what someone wants before a larger language model is asked to do the expensive work. I wanted to know whether increasing the width of the learner would make it better at that narrower job."
+        },
+        {
+          "type": "paragraph",
+          "text": "In an earlier ten-task experiment, adapting a retained 2.26-million-parameter checkpoint reached 79.17% on the familiar intent pair test. A simple baseline reached 100%. This follow-up tests width by training the classification path from scratch rather than expanding previously learned weights. The two experiments are different and their results should not be treated as a single learning curve."
+        }
+      ]
+    },
+    {
+      "title": "Hold the lessons fixed and change the width",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Each model saw the same 128 synthetic booking messages, 12 epochs, 16 messages per batch, and 96 optimizer updates. The four labels represent holding or booking, voiding or dropping, moving or swapping, and finding or scanning. The smallest, medium, and largest versions used widths of 192, 300, and 436. Three matched optimization seeds were used for every model."
+        },
+        {
+          "type": "diagram",
+          "title": "A paired test of intent, not just a correct individual answer",
+          "caption": "Both sentences must be classified correctly. The venue, object, and framing stay fixed while the action changes.",
+          "layout": "comparison",
+          "groups": [
+            {
+              "title": "First request",
+              "items": [
+                {
+                  "title": "Book a room",
+                  "text": "The correct intent is hold.",
+                  "label": "Reference label",
+                  "tone": "neutral"
+                }
+              ]
+            },
+            {
+              "title": "Counterfactual request",
+              "items": [
+                {
+                  "title": "Drop the same room",
+                  "text": "The correct intent is void.",
+                  "label": "Reference label",
+                  "tone": "neutral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "There are 32 original pairs and 72 in each fresh bank. The reported denominators aggregate three seeds over the same pairs: 96 or 216 pair trials, not that many independent tasks. Both answers in a pair must be correct. I also compare a conventional linear classifier, a single-word cue rule, and frozen-encoder controls."
+        }
+      ]
+    },
+    {
+      "title": "A larger model did not earn its extra parameters",
+      "blocks": [
+        {
+          "type": "keyValue",
+          "items": [
+            {
+              "label": "Familiar frames, new venue/object pairs (96 trials)",
+              "value": "2.26M: 96/96 | 4.99M: 92/96 | 10.01M: 94/96 | Linear: 96/96"
+            },
+            {
+              "label": "Held-out word orders (96 trials)",
+              "value": "2.26M: 10/96 | 4.99M: 5/96 | 10.01M: 3/96 | Linear: 78/96"
+            },
+            {
+              "label": "Fresh frames, familiar cues (216 trials)",
+              "value": "2.26M: 27/216 | 4.99M: 17/216 | 10.01M: 17/216 | Linear: 181/216"
+            },
+            {
+              "label": "Fresh frames, unseen phrases (216 trials)",
+              "value": "2.26M: 1/216 | 4.99M: 2/216 | 10.01M: 4/216 | Linear: 0/216"
+            },
+            {
+              "label": "Conflicting cues, swapped order (216 trials)",
+              "value": "2.26M: 53/216 | 4.99M: 50/216 | 10.01M: 40/216 | Linear: 57/216"
+            },
+            {
+              "label": "Masked pairs (96 original, 216 fresh trials)",
+              "value": "All fully trained models and the linear baseline: 0 correct."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The largest model scored 2.08 percentage points below the smallest on the primary test, with a paired descriptive 95% interval of −5.21 to 0.00 points. The smallest had already reached the ceiling, so the preregistered five-point improvement was impossible on this bank. I cannot conclude that width never helps. I can conclude that these extra parameters did not improve the primary result under this fixed training budget."
+        },
+        {
+          "type": "callout",
+          "label": "The baseline matters",
+          "text": "A linear classifier with just 1,848 coefficients tied the smallest neural model on the original bank and was substantially better on familiar cues in new wording. For a fixed intent vocabulary, I would keep the simpler classifier unless a neural model earns its cost on harder cases."
+        }
+      ]
+    },
+    {
+      "title": "Look at the requests it gets wrong",
+      "blocks": [
+        {
+          "type": "numbered",
+          "items": [
+            {
+              "title": "An encouraging contrast",
+              "body": [
+                "All nine full-training runs correctly distinguished “please swap the juniper table and do not drop it” from “please drop the juniper table and do not swap it.” The linear model predicted void for both. The word-cue rule also failed."
+              ]
+            },
+            {
+              "title": "A correction that breaks the pattern",
+              "body": [
+                "When the request became “i changed my mind do not drop that maple suite just move it,” no full-training seed at any width solved the paired contrast. The adapted public checkpoint solved it in all three seeds. This is an observed example, not evidence of robust reasoning."
+              ]
+            },
+            {
+              "title": "Familiar words moved into new sentences",
+              "body": [
+                "On the original word-order shift, the largest model correctly labeled 0/48 cancellation requests, down from 48/48 on the original test. It assigned the same label to both sides of 86.46% of shifted pairs. The words were familiar; their arrangement was different."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The smallest model solved 53 of 108 conflicting-cue trials when the intended action came first, and none of 108 when it came second. Since the sentence frames also differed, that is a reason to test the position effect more carefully, not proof that the model has a particular internal mechanism."
+        }
+      ]
+    },
+    {
+      "title": "Width did help one control",
+      "blocks": [
+        {
+          "type": "keyValue",
+          "items": [
+            {
+              "label": "Frozen random body, train head only",
+              "value": "68/96 → 84/96 → 87/96 (2.26M, 4.99M, 10.01M)"
+            },
+            {
+              "label": "Train last block, final norm and head",
+              "value": "83/96 → 90/96 → 89/96"
+            },
+            {
+              "label": "Train the full classification path",
+              "value": "96/96 → 92/96 → 94/96"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A wider frozen random encoder improved familiar-pair accuracy from 70.83% to 90.63%. Its trained readout also grew. That effect disappeared once I trained the entire classification path. A separate adaptation of the public checkpoint scored 76/96 familiar pairs and 25/96 shifted pairs; its prior training history is not fully known, so the comparison cannot isolate parameter count."
+        }
+      ]
+    },
+    {
+      "title": "What a consumer GPU made practical",
+      "blocks": [
+        {
+          "type": "keyValue",
+          "items": [
+            {
+              "label": "2,264,725 stored parameters",
+              "value": "2,026,948 trainable in the classification path; 113.0 MiB peak CUDA allocated; 184.3 estimated training GMAC."
+            },
+            {
+              "label": "4,987,729 stored parameters",
+              "value": "4,722,304 trainable; 167.0 MiB peak CUDA allocated; 446.6 estimated training GMAC."
+            },
+            {
+              "label": "10,009,529 stored parameters",
+              "value": "9,709,288 trainable; 251.7 MiB peak CUDA allocated; 939.2 estimated training GMAC."
+            },
+            {
+              "label": "One complete measured pass",
+              "value": "64.39 seconds on an RTX 4080 using isolated CUDA-enabled PyTorch. Includes preflight, training, predictions, and CPU references."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "At approximately equal estimated dense multiply-accumulate budgets, the widths received 96, 40, and 19 updates; familiar performance was 96/96, 88/96, and 14/96. Equal arithmetic means unequal exposure to the training data here, so this describes the budget tradeoff rather than cleanly isolating capacity."
+        },
+        {
+          "type": "paragraph",
+          "text": "The independent same-device replay reproduced all 74,368 predictions, 236,544 GPU logits, and 50 final state fingerprints. Eighteen tests passed. Original-device controls reproduced their archived predictions, although learned weight hashes differed between hosts. These are small synthetic experiments, not general model or hardware benchmarks."
+        }
+      ]
+    },
+    {
+      "title": "The next experiment should change the curriculum",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The biggest weakness was not the number of learned weights; it was transfer to new phrasing. I want to keep the small architecture fixed and compare increasingly varied lessons, including reversed clause order, negation, corrections, unfamiliar synonymous verbs, and conflicting requests. I would hold out whole sentence constructions and measure both individual and paired accuracy, while retaining the linear and word-rule baselines."
+        },
+        {
+          "type": "paragraph",
+          "text": "If a small learner can eventually outperform the simple baseline where relationships between words matter, it may be worth using as a low-cost intent module before an LLM. This study does not yet establish that advantage, free-form intent generation, or a general-purpose learning algorithm. That is what makes the next controlled experiment worth running."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "BiC original research case study",
+              "href": "/projects/bic/"
+            },
+            {
+              "label": "BiC on GitHub",
+              "href": "https://github.com/lpaynedev/BiC"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

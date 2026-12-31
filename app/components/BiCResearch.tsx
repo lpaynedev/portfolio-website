@@ -47,6 +47,12 @@ export default function BiCResearch() {
         inspect={<>Read the <SiteLink className="accent-link" href={report}>matched study</SiteLink> or try the <SiteLink className="accent-link" href={demo}>fixed-weight CPU demo</SiteLink>.</>}
       />
 
+      <aside className="my-8 border border-[var(--rule)] p-5" aria-label="Follow-up research">
+        <p className="text-xs font-semibold uppercase text-[var(--muted)]">Follow-up experiment / December 2026</p>
+        <SiteLink className="accent-link mt-2 inline-block text-lg font-semibold" href="/lab/bic-intent-scaling/">Does a wider BiC understand intent better? →</SiteLink>
+        <p className="mt-2 text-sm leading-7 text-[var(--muted)]">Three model widths, a linear baseline, and a consumer GPU. The smallest model reached the familiar-pair ceiling; extra parameters did not fix transfer to unfamiliar wording.</p>
+      </aside>
+
       <ArticleSection id="learning-loop" label="02 / Design" title="Why a basic learner is relatively easy to write">
         <p>In a small world with explicit rules, I can generate a lesson and know its correct outcome. “Set dax to red, then copy its color to wug” is straightforward for an interpreter to score. Once I have targets, the mechanics are ordinary supervised learning: predict a response, measure the error, update the weights, and repeat. I can test the whole loop without collecting a large corpus or paying a person to judge every answer.</p>
         <figure className="bic-figure">
